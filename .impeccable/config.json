@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/directions.html"
+        ],
+        "createdAt": "2026-11-01T09:08:18.937Z",
+        "reason": "agent: throwaway decision sketch; grey text marks the empty photo/sticker slots on purpose, not shipped UI"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/directions.html"
+        ],
+        "createdAt": "2026-11-01T11:53:43.997Z",
+        "reason": "agent: rejected throwaway decision sketch, not shipped UI"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/directions.html"
+        ],
+        "createdAt": "2026-11-01T11:53:44.006Z",
+        "reason": "agent: rejected throwaway decision sketch, not shipped UI"
+      }
+    ]
+  }
+}

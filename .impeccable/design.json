@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-01T00:00:00Z",
+  "title": "Design System: moisesrj.dev",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Vermilion",
+        "canonical": "rgb(232 64 22)",
+        "tonalRamp": [
+          "#2E0000",
+          "#570000",
+          "#840000",
+          "#B31F00",
+          "#E43D13",
+          "#FF6F4D",
+          "#FF9C7D",
+          "#FFC9AC"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "rgb(18 18 18)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Graphite",
+        "canonical": "rgb(74 74 70)",
+        "tonalRamp": [
+          "#0B0B08",
+          "#252522",
+          "#42423E",
+          "#61615D",
+          "#83837E",
+          "#A5A5A1",
+          "#C9C9C5",
+          "#EFEFEA"
+        ]
+      },
+      "unlit": {
+        "role": "neutral",
+        "displayName": "Unlit Grey",
+        "canonical": "rgb(137 137 131)",
+        "tonalRamp": [
+          "#0B0B07",
+          "#252521",
+          "#42423D",
+          "#62625C",
+          "#83837D",
+          "#A5A59F",
+          "#CACAC3",
+          "#EFEFE8"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(214 214 207)",
+        "tonalRamp": [
+          "#0C0B07",
+          "#252520",
+          "#42423D",
+          "#62625C",
+          "#83837C",
+          "#A5A59F",
+          "#CACAC3",
+          "#EFEFE8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "rgb(247 247 244)",
+        "tonalRamp": [
+          "#0B0B09",
+          "#252523",
+          "#424240",
+          "#61615F",
+          "#828280",
+          "#A5A5A2",
+          "#C9C9C6",
+          "#EFEFEC"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Signal Vermilion (dark scheme)",
+        "canonical": "rgb(255 96 56)",
+        "tonalRamp": [
+          "#290000",
+          "#520000",
+          "#7D1200",
+          "#AB2F0B",
+          "#DB4B26",
+          "#FF6D46",
+          "#FF9B77",
+          "#FFC7A6"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Graphite Ink (dark scheme)",
+        "canonical": "rgb(242 242 238)",
+        "tonalRamp": [
+          "#0B0B09",
+          "#252522",
+          "#42423F",
+          "#61615E",
+          "#82827F",
+          "#A5A5A1",
+          "#C9C9C5",
+          "#EFEFEB"
+        ]
+      },
+      "ink-soft-dark": {
+        "role": "neutral",
+        "displayName": "Soft Graphite (dark scheme)",
+        "canonical": "rgb(180 180 174)",
+        "tonalRamp": [
+          "#0B0B08",
+          "#252521",
+          "#42423D",
+          "#62625C",
+          "#83837D",
+          "#A5A59F",
+          "#C9CAC3",
+          "#EFEFE9"
+        ]
+      },
+      "unlit-dark": {
+        "role": "neutral",
+        "displayName": "Unlit Grey (dark scheme)",
+        "canonical": "rgb(122 122 116)",
+        "tonalRamp": [
+          "#0C0B07",
+          "#252520",
+          "#42423D",
+          "#62625C",
+          "#83837D",
+          "#A5A59F",
+          "#CACAC3",
+          "#EFEFE8"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark scheme)",
+        "canonical": "rgb(46 46 42)",
+        "tonalRamp": [
+          "#0B0B08",
+          "#252521",
+          "#42423E",
+          "#61615D",
+          "#83837E",
+          "#A5A5A0",
+          "#C9C9C4",
+          "#EFEFE9"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark scheme)",
+        "canonical": "rgb(17 17 16)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#A5A5A4",
+          "#C9C9C8",
+          "#EEEEED"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Home hero line only; three clauses that light in sequence."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 on projects, talks and 404."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and the contact title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Company and project names in fact rows."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Talk and education names in fact rows."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One-line page description under a display H1."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, optical size auto."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stage periods; tabular figures."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Expo-out easing for every state change: clause lighting, wipes, arrow nudge, brand swap."
+      },
+      {
+        "name": "clause-light",
+        "value": "1.1s",
+        "purpose": "Hero clause colour/weight/width transition; steps at 1.4s and 2.8s or on scroll past 40px/120px."
+      },
+      {
+        "name": "stage-light",
+        "value": "0.9s",
+        "purpose": "Stage index colour and bar transition."
+      },
+      {
+        "name": "wipe",
+        "value": "0.35s",
+        "purpose": "Nav underline wipe and brand dot."
+      },
+      {
+        "name": "fill",
+        "value": "0.4s",
+        "purpose": "Email underline-to-fill."
+      },
+      {
+        "name": "link-tint",
+        "value": "200ms",
+        "purpose": "Underline colour shift on inline links."
+      },
+      {
+        "name": "abducted-float",
+        "value": "3.2s ease-in-out infinite",
+        "purpose": "404 alien float; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "40rem"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Inline Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Ink text, hairline underline at rest, ink underline on hover; directional variant carries the SVG arrow.",
+      "html": "<a class=\"ds-link\" href=\"#\">All projects<svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"0.8em\" height=\"0.8em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 8h11M9 3.5 13.5 8 9 12.5\"/></svg></a>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-link { color: rgb(var(--ink)); text-decoration: underline; text-decoration-color: rgb(var(--rule)); text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; transition: text-decoration-color 200ms; } .ds-link:hover { text-decoration-color: rgb(var(--ink)); } .ds-link:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 2px; } .ds-arrow { display: inline-block; margin-left: 0.25em; vertical-align: -0.05em; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-link:hover .ds-arrow { transform: translateX(0.15em); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Brand dot that swaps to a hidden alien on hover; wipe-underline links; pill language switch last.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mark\"><span class=\"ds-dot\"></span><span class=\"ds-alien\">👽</span></span><span>Moisés Rodríguez</span><span class=\"ds-hello\">Hi, earthling</span></a><nav><a class=\"ds-nav-link\" href=\"#\">Path</a><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">Talks</a><a class=\"ds-lang\" href=\"#\">ES</a></nav></header>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-nav { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.5rem 0; background: rgb(var(--paper)); } .ds-nav nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.98rem; } .ds-brand { display: inline-flex; align-items: center; gap: 0.75rem; font-weight: 600; color: rgb(var(--ink)); text-decoration: none; } .ds-mark { position: relative; display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; } .ds-dot { width: 0.7rem; height: 0.7rem; border-radius: 999px; background: rgb(var(--accent)); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-alien { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.15rem; line-height: 1; transform: scale(0) rotate(-30deg); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-hello { color: rgb(var(--ink-soft)); font-weight: 400; opacity: 0; transform: translateX(-0.4rem); transition: opacity 0.3s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-brand:hover .ds-dot, .ds-brand:focus-visible .ds-dot { transform: scale(0); } .ds-brand:hover .ds-alien, .ds-brand:focus-visible .ds-alien { transform: none; } .ds-brand:hover .ds-hello, .ds-brand:focus-visible .ds-hello { opacity: 1; transform: none; } .ds-nav-link { color: rgb(var(--ink)); text-decoration: none; padding-bottom: 2px; background: linear-gradient(rgb(var(--ink)), rgb(var(--ink))) no-repeat left bottom / 0 2px; transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover, .ds-nav-link[aria-current=page] { background-size: 100% 2px; } .ds-lang { color: rgb(var(--ink)); text-decoration: none; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.04em; padding: 0.2rem 0.5rem; border: 1px solid rgb(var(--rule)); border-radius: 999px; transition: border-color 0.2s; } .ds-lang:hover { border-color: rgb(var(--ink)); } .ds-nav a:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Fact Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "The signature list grammar: hairline top rule, 3fr/9fr meta/content grid, baseline-aligned links; current employer gets the now-dot.",
+      "html": "<ol class=\"ds-rows\"><li class=\"ds-row\"><p class=\"ds-meta\">Mar 2024 – now</p><div class=\"ds-content\"><div><h3 class=\"ds-row-title\">Genially<span class=\"ds-now-dot\"></span></h3><p>Software Engineer → Senior Software Engineer</p><p class=\"ds-soft\">Córdoba</p></div></div></li><li class=\"ds-row\"><p class=\"ds-meta\">Active</p><div class=\"ds-content\"><div><h3 class=\"ds-row-title\">gomander</h3><p class=\"ds-soft\">A desktop GUI to manage dev commands.</p></div><p><a class=\"ds-link\" href=\"#\">Code ↗</a></p></div></li></ol>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgb(var(--rule)); font-size: 1.0625rem; line-height: 1.55; } .ds-row { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,9fr); column-gap: 3rem; row-gap: 0.25rem; padding: 1.5rem 0; border-top: 1px solid rgb(var(--rule)); } .ds-row p { margin: 0; } .ds-meta, .ds-soft { color: rgb(var(--ink-soft)); } .ds-meta { font-variant-numeric: tabular-nums; } .ds-content { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; } .ds-content > div { max-width: 52ch; } .ds-row-title { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; } .ds-now-dot { display: inline-block; width: 0.5rem; height: 0.5rem; margin-left: 0.6rem; vertical-align: 0.2em; border-radius: 999px; background: rgb(var(--accent)); } .ds-link { color: rgb(var(--ink)); text-decoration: underline; text-decoration-color: rgb(var(--rule)); text-underline-offset: 0.18em; transition: text-decoration-color 200ms; } .ds-link:hover { text-decoration-color: rgb(var(--ink)); } .ds-link:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Stage Index",
+      "kind": "custom",
+      "refersTo": "stage-link",
+      "description": "Hero stage index that doubles as anchor nav: unlit, lit, and lit-now (vermilion) states.",
+      "html": "<ol class=\"ds-stages\"><li><a class=\"ds-stage\" data-lit href=\"#\"><span class=\"ds-stage-name\">Craft</span><span class=\"ds-stage-period\">2021 – 2024</span></a></li><li><a class=\"ds-stage\" data-lit href=\"#\"><span class=\"ds-stage-name\">Product</span><span class=\"ds-stage-period\">2024 – today</span></a></li><li><a class=\"ds-stage\" data-lit data-now href=\"#\"><span class=\"ds-stage-name\">AI</span><span class=\"ds-stage-period\">Now</span></a></li></ol>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-stages { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; } .ds-stage { display: flex; flex-direction: column; gap: 0.15rem; min-width: 6.5rem; padding-top: 0.75rem; border-top: 2px solid rgb(var(--rule)); color: rgb(var(--unlit)); text-decoration: none; transition: color 0.9s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.9s cubic-bezier(0.16, 1, 0.3, 1); } .ds-stage[data-lit] { color: rgb(var(--ink)); border-color: rgb(var(--ink)); } .ds-stage[data-lit][data-now] { border-color: rgb(var(--accent)); } .ds-stage[data-lit][data-now] .ds-stage-name { color: rgb(var(--accent)); } .ds-stage-name { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; } .ds-stage:hover .ds-stage-name { text-decoration: underline; text-decoration-thickness: 2px; } .ds-stage-period { font-size: 0.85rem; color: rgb(var(--ink-soft)); font-variant-numeric: tabular-nums; } .ds-stage:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Hero Line",
+      "kind": "custom",
+      "refersTo": "hero",
+      "description": "Display line whose clauses light in sequence: colour, weight and width settle from unlit/380/78% to ink/700/88%.",
+      "html": "<h1 class=\"ds-hero\" data-step=\"2\"><span class=\"ds-clause\" data-clause=\"1\">Well-crafted software,</span><span class=\"ds-clause\" data-clause=\"2\">product-minded,</span><span class=\"ds-clause\" data-clause=\"3\">amplified by AI.</span></h1>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-hero { margin: 0; font-size: clamp(2.6rem, 8.6vw, 8.5rem); line-height: 0.96; letter-spacing: -0.035em; font-weight: 700; font-stretch: 88%; } .ds-clause { display: block; color: rgb(var(--unlit)); font-weight: 380; font-stretch: 78%; transition: color 1.1s cubic-bezier(0.16, 1, 0.3, 1), font-weight 1.1s cubic-bezier(0.16, 1, 0.3, 1), font-stretch 1.1s cubic-bezier(0.16, 1, 0.3, 1); } [data-step=\"1\"] [data-clause=\"1\"], [data-step=\"2\"] [data-clause=\"1\"], [data-step=\"2\"] [data-clause=\"2\"], [data-step=\"3\"] .ds-clause { color: rgb(var(--ink)); font-weight: 700; font-stretch: 88%; } @media (prefers-reduced-motion: reduce) { .ds-clause { transition: none; color: rgb(var(--ink)); font-weight: 700; font-stretch: 88%; } }"
+    },
+    {
+      "name": "Section Title",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Headline that opens a section directly over its hairline list, with an optional directional link on the baseline.",
+      "html": "<div class=\"ds-section-head\"><h2 class=\"ds-section-title\">Latest talks</h2><a class=\"ds-link\" href=\"#\">All talks →</a></div>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; } .ds-section-title { margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -0.03em; font-weight: 700; font-stretch: 88%; text-wrap: balance; } .ds-link { color: rgb(var(--ink)); text-decoration: underline; text-decoration-color: rgb(var(--rule)); text-underline-offset: 0.18em; transition: text-decoration-color 200ms; } .ds-link:hover { text-decoration-color: rgb(var(--ink)); } .ds-link:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Email Link",
+      "kind": "button",
+      "refersTo": "email-link",
+      "description": "Contact address; the only filled interactive state, ink underline grows into a full fill.",
+      "html": "<a class=\"ds-email\" href=\"#\">hello@example.dev</a>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-email { display: inline-block; font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; color: rgb(var(--ink)); text-decoration: none; background: linear-gradient(rgb(var(--ink)), rgb(var(--ink))) no-repeat left 100% / 100% 0.08em; transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s; } .ds-email:hover { color: rgb(var(--paper)); background-size: 100% 100%; } .ds-email:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Monogram",
+      "kind": "custom",
+      "refersTo": "monogram",
+      "description": "Honest-empty portrait slot: initials in a hairline ring until a real photo exists.",
+      "html": "<span class=\"ds-monogram\">MR</span>",
+      "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-monogram { display: grid; place-items: center; width: 5.5rem; height: 5.5rem; border-radius: 999px; border: 1px solid rgb(var(--rule)); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sentence That Lights Up",
+    "overview": "The whole site is set in one variable grotesque on near-white paper, and the type carries all the energy. The signature move is the hero: a single line of three clauses that light up in order, each one shifting from pale, light and condensed to ink, heavy and wider, so the career reads as something adding up rather than starting over. Everything below that line is quiet hairline structure. Rows of facts sit on thin rules, with dates in a narrow left column and content on the right.\n\nThe page is sparse: large display type, generous section breaks, and no surfaces. Depth, colour and decoration are rationed so the type is never upstaged. The one vermilion means \"now\" or \"this is me\". Wit comes from microcopy, motion and a hidden alien, not from the visual system.\n\nThere are no cards, no drop shadows, no decorative colour gradients and no costume. The dark scheme follows the OS through `prefers-color-scheme`, with no toggle.",
+    "keyCharacteristics": [
+      "One variable family (Bricolage Grotesque) uses its weight, width and optical-size axes as expressive material.",
+      "A near-monochrome neutral ramp with one vermilion accent kept for \"now\", the brand dot, selection and focus.",
+      "Hairline-row grammar: content lives on 1px top rules, not in containers.",
+      "Motion settles on an expo-out curve, and reduced motion always shows the final state.",
+      "A two-column fact row (3fr meta / 9fr content) from 768px up, stacked below that."
+    ],
+    "rules": [
+      {
+        "name": "The Now Rule",
+        "body": "Vermilion means \"present tense\" or \"this is the brand\". Use it for the current stage, current employer, brand dot, selection and focus. Never use it for a decorative fill, a button or a section heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unlit Rule",
+        "body": "Unlit grey is a state, not a text colour. It marks something that is about to become ink. Never use it to set body copy.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Contrast comes from the variable axes (weight, width, optical size), never from a second typeface. Do not add a serif, a mono or a second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lighting Rule",
+        "body": "On the home hero, clauses animate colour, weight and width together (unlit, 380, 78% to ink, 700, 88%) over 1.1s on `cubic-bezier(0.16, 1, 0.3, 1)`. Under 40rem the weight and width stay fixed at 700 and 88% and only the colour lights, so lines do not rewrap. Under reduced motion the line renders fully lit.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Structure is a 1px top rule in the hairline colour on every row, plus a closing bottom rule on the list. When a group needs separating, add a rule, not a container.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every new list as hairline fact rows: a 1px rule above each item, a closing rule below the list, and the 3fr/9fr grid from 768px.",
+      "**Do** get hierarchy from Bricolage's axes: 700 at 88% width with negative tracking for display sizes, and 400 at normal width for text.",
+      "**Do** keep vermilion to the present tense (the current stage or employer), the brand dot, selection and focus.",
+      "**Do** use tabular figures for every date, year and period.",
+      "**Do** animate with `cubic-bezier(0.16, 1, 0.3, 1)` and give every animation a `prefers-reduced-motion` path that shows the final state.",
+      "**Do** set every surface inside the `page-x` container (max 88rem; 20px, 40px and 64px gutters).",
+      "**Do** use the single SVG arrow for direction and for external links, and inline it so it inherits `currentColor`."
+    ],
+    "donts": [
+      "**Don't** wrap content in cards, tiles or panels with backgrounds, borders on all four sides, or radii.",
+      "**Don't** use box-shadows, blur or decorative colour gradients. A single-colour `linear-gradient` used only to draw an underline wipe or fill is the allowed exception.",
+      "**Don't** add a second typeface, an icon font or glyph icons. The arrow is the whole icon set.",
+      "**Don't** use vermilion for buttons, headings, backgrounds or emphasis that does not mean \"now\".",
+      "**Don't** set body copy in unlit grey, and don't put vermilion on small regular-weight text in the light scheme.",
+      "**Don't** put small uppercase labels (eyebrows) above section titles. Sections open directly on their headline.",
+      "**Don't** spread the 👽 beyond the brand hover and 404."
+    ]
+  }
+}
