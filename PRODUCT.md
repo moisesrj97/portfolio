@@ -12,7 +12,7 @@ Two audiences, weighted equally:
 - Tech community: people who saw Moisés speak or read his writing (ink.moisesrj.dev) and want to know who he is, what else he has said, and where to find it.
 
 ## Product Purpose
-Personal site of Moisés Rodríguez, software engineer (currently Genially, previously Codurance, Swipoo, ISDI Coders). It is a calling card that should express who he is as a person and as a professional, not just list a CV. Success: a visitor leaves knowing what he values in software, that he teaches and speaks, and that he is approachable, and can reach his talks, projects, writing and contact links.
+Personal site of Moisés Rodríguez, Senior Software Engineer based in Alcalá de Henares (currently Genially, remote; previously Codurance, Swipoo, ISDI Coders). It is a calling card that should express who he is as a person and as a professional, not just list a CV. Success: a visitor leaves knowing what he values in software, that he teaches and speaks, and that he is approachable, and can reach his talks, projects, writing and contact links.
 
 ## Positioning
 A software crafter who is also a communicator: pragmatic about craft (TDD, testing, good practices) and known for explaining hard topics through playful metaphors ("Kitchen Nightmares / Pesadilla en la cocina" on message brokers and event-driven communication). The talk history, teaching record and that tone are what another engineer's portfolio cannot copy.

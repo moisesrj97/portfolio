@@ -4,6 +4,9 @@ import { getLocale, useTranslations } from "@i18n";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+const markedClause = t.heroClauses.findIndex((clause) =>
+	clause.includes(t.heroMark),
+);
 const initials = info.name
 	.split(" ")
 	.map((word) => word[0])
@@ -13,7 +16,17 @@ const initials = info.name
 <section class="page-x hero flex flex-col justify-between pb-10 pt-[min(14vh,8rem)] sm:pb-14">
   <h1 class="display hero-line" data-hero-line>
     {t.heroClauses.map((clause, index) => (
-      <span class="clause" data-clause={index + 1}>{clause} </span>
+      <span class="clause" data-clause={index + 1}>
+        {index === markedClause ? (
+          <>
+            {clause.slice(0, clause.indexOf(t.heroMark))}
+            <span class="clause-mark">{t.heroMark}</span>
+            {clause.slice(clause.indexOf(t.heroMark) + t.heroMark.length)}
+          </>
+        ) : (
+          clause
+        )}{" "}
+      </span>
     ))}
   </h1>
 
@@ -43,7 +56,6 @@ const initials = info.name
             data-lit
           >
             <span class="stage-name">{stage.name[locale]}</span>
-            <span class="stage-period tabular">{stage.period[locale]}</span>
           </a>
         </li>
       ))}
@@ -124,6 +136,18 @@ const initials = info.name
     font-weight: 700;
     font-stretch: 88%;
   }
+  .clause-mark {
+    text-decoration-line: underline;
+    text-decoration-color: rgb(var(--accent));
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: auto;
+    transition: text-decoration-color 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-step="1"] .clause-mark,
+  [data-step="2"] .clause-mark {
+    text-decoration-color: transparent;
+  }
   .monogram {
     display: grid;
     place-items: center;
@@ -166,10 +190,6 @@ const initials = info.name
     font-weight: 700;
     letter-spacing: -0.02em;
     transition: color 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .stage-period {
-    font-size: 0.85rem;
-    color: rgb(var(--ink-soft));
   }
   .arming .clause,
   .arming .stage-link,

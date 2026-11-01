@@ -45,7 +45,5 @@ export interface ITalk {
 export interface IStage {
 	id: "craft" | "product" | "ai";
 	name: Localized;
-	period: Localized;
 	summary: Localized;
-	evidence: Localized<string[]>;
 }

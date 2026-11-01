@@ -8,24 +8,20 @@ const t = useTranslations(locale);
 
 <section id="path" class="page-x scroll-mt-8 pt-24 sm:pt-32">
   <h2 class="section-title">{t.pathTitle}</h2>
-  <div class="mt-12 border-b border-rule">
+  <div class="mt-12 grid border-y border-rule md:grid-cols-3">
     {
       info.stages.map((stage, index) => {
         const isNow = index === info.stages.length - 1;
         return (
-          <article id={stage.id} class="stage grid scroll-mt-8 gap-6 border-t border-rule py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-14">
-            <div>
-              <h3 class:list={["stage-title", { "text-accent": isNow }]}>{stage.name[locale]}</h3>
-              <p class="tabular mt-2 text-ink-soft">{stage.period[locale]}</p>
-            </div>
-            <div>
-              <p class="text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-snug tracking-[-0.015em]">{stage.summary[locale]}</p>
-              <ul class="mt-6 space-y-3 text-ink-soft">
-                {stage.evidence[locale].map((item) => (
-                  <li class="evidence max-w-[62ch]">{item}</li>
-                ))}
-              </ul>
-            </div>
+          <article
+            id={stage.id}
+            class="layer scroll-mt-8 border-rule py-10 md:px-8 md:py-12 md:first:pl-0 md:last:pr-0 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0"
+          >
+            <h3 class:list={["layer-title", { "text-accent": isNow }]}>
+              {index > 0 && <span class="layer-plus" aria-hidden="true">+</span>}
+              {stage.name[locale]}
+            </h3>
+            <p class="mt-5 text-[clamp(1.25rem,1.8vw,1.5rem)] font-semibold leading-snug tracking-[-0.015em]">{stage.summary[locale]}</p>
           </article>
         );
       })
@@ -34,24 +30,15 @@ const t = useTranslations(locale);
 </section>
 
 <style>
-  .stage-title {
-    font-size: clamp(3rem, 8vw, 6rem);
+  .layer-title {
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
     line-height: 0.9;
     letter-spacing: -0.04em;
     font-weight: 700;
     font-stretch: 85%;
   }
-  .evidence {
-    position: relative;
-    padding-left: 1.25rem;
-  }
-  .evidence::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.72em;
-    width: 0.5rem;
-    height: 1px;
-    background: currentColor;
+  .layer-plus {
+    color: rgb(var(--unlit));
+    margin-right: 0.1em;
   }
 </style>

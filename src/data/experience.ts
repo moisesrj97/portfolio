@@ -3,7 +3,7 @@ import type { IExperience } from "@types";
 export const experience: IExperience[] = [
 	{
 		company: "Genially",
-		role: { en: "Software Engineer", es: "Software Engineer" },
+		role: { en: "Senior Software Engineer", es: "Senior Software Engineer" },
 		location: {
 			en: "Córdoba, Spain (Remote)",
 			es: "Córdoba, España (remoto)",

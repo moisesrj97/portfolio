@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-11-01T11:53:44.006Z",
         "reason": "agent: rejected throwaway decision sketch, not shipped UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/directions.html"
+        ],
+        "createdAt": "2026-11-01T11:59:51.119Z",
+        "reason": "agent: rejected throwaway decision sketch, not shipped UI"
       }
     ]
   }

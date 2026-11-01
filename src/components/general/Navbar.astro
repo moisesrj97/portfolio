@@ -31,7 +31,7 @@ const links = [
 <header class="page-x flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 sm:py-8">
   <a
     href={localizePath(locale, "/")}
-    class="brand group inline-flex items-center gap-3 font-semibold no-underline"
+    class="brand group relative inline-flex items-center gap-3 font-semibold no-underline"
     transition:name="site-name"
   >
     <span class="brand-mark" aria-hidden="true">
@@ -39,7 +39,7 @@ const links = [
       <span class="brand-alien">👽</span>
     </span>
     <span>{info.name}</span>
-    <span class="brand-hello text-ink-soft font-normal" aria-hidden="true">{t.alienHello}</span>
+    <span class="brand-hello text-ink-soft font-normal" aria-hidden="true" data-alien-lines={JSON.stringify(t.alienLines)}>{t.alienLines[0]}</span>
   </a>
 
   <nav aria-label="Main">
@@ -101,6 +101,12 @@ const links = [
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .brand-hello {
+    position: absolute;
+    left: calc(100% + 0.75rem);
+    white-space: nowrap;
+    background: rgb(var(--paper));
+    padding-right: 0.5rem;
+    pointer-events: none;
     opacity: 0;
     transform: translateX(-0.4rem);
     transition: opacity 0.3s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -156,3 +162,22 @@ const links = [
     }
   }
 </style>
+
+<script>
+  // Each new hover shows the next line; the index outlives view-transition swaps.
+  let alienLineIndex = 0;
+  document.addEventListener("astro:page-load", () => {
+    const brand = document.querySelector<HTMLElement>(".brand");
+    const hello = brand?.querySelector<HTMLElement>("[data-alien-lines]");
+    if (!brand || !hello) {
+      return;
+    }
+    const lines: string[] = JSON.parse(hello.dataset.alienLines ?? "[]");
+    const showNext = () => {
+      hello.textContent = lines[alienLineIndex % lines.length];
+      alienLineIndex += 1;
+    };
+    brand.addEventListener("mouseenter", showNext);
+    brand.addEventListener("focus", showNext);
+  });
+</script>

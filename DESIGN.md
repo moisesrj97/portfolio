@@ -136,11 +136,11 @@ There are no cards, no drop shadows, no decorative colour gradients and no costu
 The palette is graphite on warm-neutral paper with one hot vermilion. Every colour is a space-separated RGB channel custom property (`--paper`, `--ink`, `--ink-soft`, `--unlit`, `--rule`, `--accent`), redefined under `prefers-color-scheme: dark` and consumed as `rgb(var(--x) / alpha)` through Tailwind.
 
 ### Primary
-- **Signal Vermilion** (accent; dark scheme: accent-dark): Marks the present and nothing else. It is the brand dot in the nav, the "now" dot after the current employer, the lit "AI" stage in the hero index and the "AI" stage title in the path section. It is also used for text selection and the focus outline. In the light scheme it reaches about 3.8:1 on paper, so use it only on large or bold type and on non-text marks.
+- **Signal Vermilion** (accent; dark scheme: accent-dark): Marks the present and nothing else. It is the brand dot in the nav, the "now" dot after the current employer, the lit "AI" stage in the hero index and the "AI" layer title in the approach section. It also underlines one word of the hero line ("software" / "Software"), fading in once the whole line is lit. It is also used for text selection and the focus outline. In the light scheme it reaches about 3.8:1 on paper, so use it only on large or bold type and on non-text marks.
 
 ### Neutral
 - **Graphite Ink** (ink / ink-dark): Headlines, body, lit clauses, active nav underline wipes, and the email fill on hover.
-- **Soft Graphite** (ink-soft / ink-soft-dark): Secondary text, including dates, locations, descriptions, the stage period and the footer line.
+- **Soft Graphite** (ink-soft / ink-soft-dark): Secondary text, including dates, locations, descriptions and the footer line.
 - **Unlit Grey** (unlit / unlit-dark): The resting colour of clauses and stages that have not lit yet, plus the scrollbar thumb. It sits below body-text contrast on purpose (about 3.4:1 on light paper), so use it only for display-size or bold large type in a temporary state.
 - **Hairline** (rule / rule-dark): Every 1px row rule, the 2px resting bar above stage links, the language-switch border, the monogram ring and the link underline at rest.
 - **Paper** (paper / paper-dark): The single ground. It also serves as reversed text on the email hover fill and on selection.
@@ -163,8 +163,8 @@ The palette is graphite on warm-neutral paper with one hot vermilion. Every colo
 - **Headline** (700, clamp(2rem, 4vw, 3.25rem), 1, -0.03em, 88% width): Section titles (Experience, Projects, Latest talks, Education, contact "Let's talk.").
 - **Title** (600, 1.5rem, tight, -0.02em): Company and project names in rows. **Title-sm** (600, 1.25rem, -0.015em) is for talk and education names.
 - **Lead** (400, 1.2rem): The one-line page description under a display H1, max 48ch, in soft graphite.
-- **Body** (400, 1.0625rem, 1.55): Running text. Measure is capped at 38ch to 68ch depending on context (52ch in rows, 62ch to 68ch for evidence and detail lists).
-- **Label** (400, 0.85rem, tabular figures): Stage periods. Dates throughout (row meta, talk years) use tabular figures at body size.
+- **Body** (400, 1.0625rem, 1.55): Running text. Measure is capped at 38ch to 68ch depending on context (52ch in rows, 68ch for detail lists).
+- **Label** (400, 0.85rem, tabular figures): Small meta labels. Dates throughout (row meta, talk years) use tabular figures at body size.
 
 ### Named Rules
 **The One Family Rule.** Contrast comes from the variable axes (weight, width, optical size), never from a second typeface. Do not add a serif, a mono or a second display face.
@@ -177,7 +177,7 @@ Every horizontal band is one `page-x` container: centred, max width 88rem, with 
 
 The page rhythm is vertical and generous. Sections open 96px apart (128px from 640px). The section title sits 48px above its list. The footer is set off by 128px to 160px and opens on its own hairline with 64px above the content. The home hero fills the viewport (100svh minus the nav) and pins identity bottom-left and the stage index bottom-right. Below 40rem it collapses to its natural height.
 
-Fact rows use one grid: stacked on mobile, and from 768px a `3fr / 9fr` split with a 48px column gap. Meta (dates, status) goes on the left and content on the right. The path section uses a wider `5fr / 7fr` split with larger 40px to 56px row padding because each stage carries a giant title. Inside a row, the title block and its links sit on the same baseline and wrap with `space-between`.
+Fact rows use one grid: stacked on mobile, and from 768px a `3fr / 9fr` split with a 48px column gap. Meta (dates, status) goes on the left and content on the right. The approach section breaks the row grammar on purpose: from 768px it is three equal columns (Craft, + Product, + AI) divided by hairlines, each holding only a large title and a one-line subtitle; on mobile the columns stack with a rule between them. Inside a row, the title block and its links sit on the same baseline and wrap with `space-between`.
 
 Breakpoints are Tailwind defaults (640, 768, 1024px) plus a 40rem max-width query for component-level mobile changes.
 
@@ -212,7 +212,7 @@ Edges are square by default, because rows and sections have no corners to round.
 - **Experience variant:** Consecutive roles at one employer merge into a single row ("Role → Role"). The current employer gets a 0.5rem vermilion now-dot after the name. Details fold into a native `<details>` whose marker is a drawn plus that turns into a minus (1.5px bars, rotating 90deg).
 
 ### Stage Index (signature)
-- **Structure:** Three stage links, each at least 6.5rem wide, with a 2px top bar, a name (1.35rem, 700) and a period label below it. They double as anchor navigation into the path section.
+- **Structure:** Three stage links, each at least 6.5rem wide, with a 2px top bar, and a name (1.35rem, 700), with no dates: the stages are layers of mindset that accumulate, not eras. They double as anchor navigation into the approach section, where every stage after the first is prefixed with an unlit "+".
 - **States:** Unlit means unlit text over a hairline bar. Lit means ink text over an ink bar. The final stage, once lit, turns its name and bar vermilion. Lighting tracks the hero clause sequence (0.9s transitions), and hovering underlines the name at 2px.
 
 ### Email Link
@@ -231,7 +231,8 @@ Edges are square by default, because rows and sections have no corners to round.
 - **Do** build every new list as hairline fact rows: a 1px rule above each item, a closing rule below the list, and the 3fr/9fr grid from 768px.
 - **Do** get hierarchy from Bricolage's axes: 700 at 88% width with negative tracking for display sizes, and 400 at normal width for text.
 - **Do** keep vermilion to the present tense (the current stage or employer), the brand dot, selection and focus.
-- **Do** use tabular figures for every date, year and period.
+- **Do** use tabular figures for every date and year.
+- **Don't** date the Craft / Product / AI stages; they are accumulated mindset, not periods.
 - **Do** animate with `cubic-bezier(0.16, 1, 0.3, 1)` and give every animation a `prefers-reduced-motion` path that shows the final state.
 - **Do** set every surface inside the `page-x` container (max 88rem; 20px, 40px and 64px gutters).
 - **Do** use the single SVG arrow for direction and for external links, and inline it so it inherits `currentColor`.
