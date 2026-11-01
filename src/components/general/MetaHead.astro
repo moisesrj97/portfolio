@@ -1,82 +1,49 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { info } from "@data";
+import { getLocale, locales, localizePath, unlocalizePath } from "@i18n";
 import type { IMetaHead } from "@types";
 
 const { title, description, ogImageUrl } = Astro.props as IMetaHead;
+const locale = getLocale(Astro.currentLocale);
+const site = Astro.site ?? new URL("https://moisesrj.dev/");
+const canonical = new URL(Astro.url.pathname, site).href;
+const routePath = unlocalizePath(Astro.url.pathname);
+const fullTitle = `${title} · ${info.name}`;
+const ogImage = new URL(ogImageUrl, site).href;
 ---
 
 <meta charset="UTF-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- Favicon -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
-<meta name="msapplication-TileColor" content="#da532c" />
-<meta name="theme-color" content="#ffffff" />
-
+<meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
 {
-  title && (
-    <link rel="canonical" href={`${info.baseUrl}${Astro.url.pathname}`} />
-  )
+  locales.map((alt) => (
+    <link rel="alternate" hreflang={alt} href={new URL(localizePath(alt, routePath), site).href} />
+  ))
 }
-{title && <title>{`${title} - ${info.name}`}</title>}
-{title && <meta name="title" content={`${title} - ${info.name}`} />}
-{description && <meta name="description" content={description} />}
+<link rel="alternate" hreflang="x-default" href={new URL(routePath, site).href} />
 
-<!-- Open Graph / Facebook -->
-{title && <meta property="og:type" content="website" />}
-{
-  title && (
-    <meta property="og:url" content={`${info.baseUrl}${Astro.url.pathname}`} />
-  )
-}
-{title && <meta property="og:title" content={`${title} - ${info.name}`} />}
-{description && <meta property="og:description" content={description} />}
-{
-  ogImageUrl && (
-    <meta property="og:image" content={`${info.baseUrl}${ogImageUrl}`} />
-  )
-}
-
-<!-- Twitter -->
-{title && <meta property="twitter:card" content="summary_large_image" />}
-{
-  title && (
-    <meta
-      property="twitter:url"
-      content={`${info.baseUrl}${Astro.url.pathname}`}
-    />
-  )
-}
-{title && <meta property="twitter:title" content={`${title} - ${info.name}`} />}
-{description && <meta property="twitter:description" content={description} />}
-{
-  ogImageUrl && (
-    <meta property="twitter:image" content={`${info.baseUrl}${ogImageUrl}`} />
-  )
-}
-
-<!-- preload assests -->
-<link
-  rel="preload"
-  href="/assets/fonts/Inter/Inter-Light.ttf"
-  as="font"
-  crossorigin
-/>
-<link
-  rel="preload"
-  href="/assets/fonts/Outfit/Outfit-SemiBold.ttf"
-  as="font"
-  crossorigin
-/>
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={locale === "es" ? "es_ES" : "en_GB"} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 
 <ClientRouter />

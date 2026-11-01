@@ -1,13 +1,29 @@
 ---
 import Footer from "@components/general/Footer.astro";
+import MetaHead from "@components/general/MetaHead.astro";
 import Navbar from "@components/general/Navbar.astro";
+import { getLocale, useTranslations } from "@i18n";
 import "../styles/style.css";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const t = useTranslations(getLocale(Astro.currentLocale));
 ---
 
-<div class='min-h-screen flex flex-col'>
-  <Navbar />
-  <main class='container flex-grow'>
-    <slot />
-  </main>
-  <Footer />
-</div>
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <MetaHead title={title} description={description} ogImageUrl="/assets/images/profile.png" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Navbar />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

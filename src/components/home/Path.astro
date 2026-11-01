@@ -1,0 +1,57 @@
+---
+import { info } from "@data";
+import { getLocale, useTranslations } from "@i18n";
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<section id="path" class="page-x scroll-mt-8 pt-24 sm:pt-32">
+  <h2 class="section-title">{t.pathTitle}</h2>
+  <div class="mt-12 border-b border-rule">
+    {
+      info.stages.map((stage, index) => {
+        const isNow = index === info.stages.length - 1;
+        return (
+          <article id={stage.id} class="stage grid scroll-mt-8 gap-6 border-t border-rule py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-14">
+            <div>
+              <h3 class:list={["stage-title", { "text-accent": isNow }]}>{stage.name[locale]}</h3>
+              <p class="tabular mt-2 text-ink-soft">{stage.period[locale]}</p>
+            </div>
+            <div>
+              <p class="text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-snug tracking-[-0.015em]">{stage.summary[locale]}</p>
+              <ul class="mt-6 space-y-3 text-ink-soft">
+                {stage.evidence[locale].map((item) => (
+                  <li class="evidence max-w-[62ch]">{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .stage-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    font-stretch: 85%;
+  }
+  .evidence {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .evidence::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+</style>

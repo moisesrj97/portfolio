@@ -1,0 +1,35 @@
+---
+import { ui } from "@i18n";
+import Layout from "@layouts/Layout.astro";
+
+const { en, es } = ui;
+---
+
+<Layout title="404" description={en.notFoundBody}>
+  <section class="page-x flex min-h-[60vh] flex-col justify-center">
+    <p class="abducted text-[clamp(4rem,12vw,8rem)] leading-none" aria-hidden="true">👽</p>
+    <h1 class="display mt-8 max-w-[14ch]">{en.notFoundTitle}</h1>
+    <p class="mt-4 max-w-[48ch] text-[1.2rem] text-ink-soft">{en.notFoundBody}</p>
+    <p class="mt-2 max-w-[48ch] text-ink-soft" lang="es">{es.notFoundTitle} {es.notFoundBody}</p>
+    <p class="mt-10 flex gap-6">
+      <a href="/" class="link">{en.notFoundBack}</a>
+      <a href="/es/" class="link" lang="es">{es.notFoundBack}</a>
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .abducted {
+    animation: hover 3.2s ease-in-out infinite;
+  }
+  @keyframes hover {
+    50% {
+      transform: translateY(-0.6rem) rotate(-4deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .abducted {
+      animation: none;
+    }
+  }
+</style>

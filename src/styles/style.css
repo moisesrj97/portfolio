@@ -1,43 +1,96 @@
 /* biome-ignore-all lint/suspicious/noUnknownAtRules: tailwind directives */
 
-/* ========== import font source ========== */
-@import "fonts.css";
-
-/* ========== import custom styles ========== */
-@import "custom-styles.css";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ========== tailwind custom styles ========== */
-@layer components {
+@layer base {
+	:root {
+		--paper: 247 247 244;
+		--ink: 18 18 18;
+		--ink-soft: 74 74 70;
+		--unlit: 137 137 131;
+		--rule: 214 214 207;
+		--accent: 232 64 22;
+		color-scheme: light;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--paper: 17 17 16;
+			--ink: 242 242 238;
+			--ink-soft: 180 180 174;
+			--unlit: 122 122 116;
+			--rule: 46 46 42;
+			--accent: 255 96 56;
+			color-scheme: dark;
+		}
+	}
+
+	html {
+		scrollbar-gutter: stable;
+		scrollbar-color: rgb(var(--unlit)) rgb(var(--paper));
+		-webkit-text-size-adjust: 100%;
+	}
+
 	body {
-		@apply bg-light dark:bg-dark;
+		@apply bg-paper font-sans text-ink antialiased;
+		font-optical-sizing: auto;
+		font-size: 1.0625rem;
+		line-height: 1.55;
 	}
-	.container {
-		@apply max-w-[1112px] mx-auto px-4;
+
+	::selection {
+		background: rgb(var(--accent));
+		color: rgb(var(--paper));
 	}
+
+	a {
+		text-decoration-thickness: 0.06em;
+		text-underline-offset: 0.18em;
+	}
+
+	:focus-visible {
+		outline: 2px solid rgb(var(--accent));
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
 	h1,
 	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
-		@apply font-outfit;
+	h3 {
+		text-wrap: balance;
 	}
-	h1 {
-		@apply text-6xl sm:text-8xl main-heading;
+}
+
+@layer components {
+	.page-x {
+		@apply mx-auto w-full max-w-page px-5 sm:px-10 lg:px-16;
 	}
-	h2 {
-		@apply text-xl font-semibold;
+
+	.display {
+		font-size: clamp(2.6rem, 6.6vw, 6rem);
+		line-height: 0.98;
+		letter-spacing: -0.035em;
+		font-weight: 700;
+		font-stretch: 88%;
 	}
-	p,
-	li,
-	a {
-		@apply font-inter text-dark-gray;
+
+	.section-title {
+		font-size: clamp(2rem, 4vw, 3.25rem);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		font-weight: 700;
+		font-stretch: 88%;
 	}
-	.footer-icons {
-		@apply dark:text-light flex items-center border border-dark dark:border-light p-4 rounded-lg justify-center;
+
+	.link {
+		@apply underline decoration-rule transition-colors duration-200 hover:decoration-ink;
+	}
+
+	.tabular {
+		font-variant-numeric: tabular-nums;
 	}
 }

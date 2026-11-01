@@ -1,0 +1,27 @@
+---
+import ExternalLink from "@components/general/ExternalLink.astro";
+import { getLocale, useTranslations } from "@i18n";
+import type { IProject } from "@types";
+
+interface Props {
+	project: IProject;
+}
+
+const { project } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<li class="grid gap-x-12 gap-y-1 border-t border-rule py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
+  <p class="text-ink-soft">{project.isArchived ? t.archived : t.active}</p>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+    <div class="max-w-[52ch]">
+      <h3 class="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em]">{project.title}</h3>
+      <p class="mt-1 text-ink-soft">{project.description[locale]}</p>
+    </div>
+    <p class="flex gap-5">
+      <ExternalLink href={project.githubUrl} context={project.title}>{t.code}</ExternalLink>
+      {project.liveUrl && <ExternalLink href={project.liveUrl} context={project.title}>{t.live}</ExternalLink>}
+    </p>
+  </div>
+</li>

@@ -1,101 +1,158 @@
 ---
+import ExternalLink from "@components/general/ExternalLink.astro";
 import { info } from "@data";
-import { createLogo } from "@utils";
+import {
+	getLocale,
+	localizePath,
+	unlocalizePath,
+	useTranslations,
+} from "@i18n";
 
-const addTrailingSlash = (url) => {
-	return url.endsWith("/") ? url : `${url}/`;
-};
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const otherLocale = locale === "en" ? "es" : "en";
+const routePath = unlocalizePath(Astro.url.pathname).replace(/\/$/, "") || "/";
 
-const currentUrl = addTrailingSlash(Astro.url.pathname);
+const links = [
+	{
+		href: `${localizePath(locale, "/")}#path`,
+		label: t.nav.path,
+		route: "#path",
+	},
+	{
+		href: localizePath(locale, "/projects"),
+		label: t.nav.projects,
+		route: "/projects",
+	},
+	{ href: localizePath(locale, "/talks"), label: t.nav.talks, route: "/talks" },
+];
 ---
 
-<header
-  class='container flex items-center justify-between h-[80px] sm:h-[123px]'
->
+<header class="page-x flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 sm:py-8">
   <a
-          transition:name={currentUrl !== "/" ? "index-title" : undefined}
-    class='text-2xl dark:text-light font-semibold dark:font-semibold font-outfit'
-    href='/'
-    >{createLogo(info.name)}
+    href={localizePath(locale, "/")}
+    class="brand group inline-flex items-center gap-3 font-semibold no-underline"
+    transition:name="site-name"
+  >
+    <span class="brand-mark" aria-hidden="true">
+      <span class="brand-dot"></span>
+      <span class="brand-alien">👽</span>
+    </span>
+    <span>{info.name}</span>
+    <span class="brand-hello text-ink-soft font-normal" aria-hidden="true">{t.alienHello}</span>
   </a>
-  <nav>
-    <ul class='flex items-center'>
+
+  <nav aria-label="Main">
+    <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem] sm:gap-x-6 sm:text-[0.98rem]">
+      {
+        links.map((link) => (
+          <li class:list={{ "max-sm:hidden": link.route === "#path" }}>
+            <a
+              href={link.href}
+              class="nav-link"
+              aria-current={routePath === link.route ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
       <li>
-        <a transition:name={currentUrl !== "/projects/" ? "projects-title" : undefined} class='p-4 dark:text-light block text-lg' href='/projects'
-          >Projects</a
+        <ExternalLink href={info.socialMedia.writing} class="nav-link">{t.nav.writing}</ExternalLink>
+      </li>
+      <li>
+        <a
+          href={localizePath(otherLocale, routePath)}
+          hreflang={otherLocale}
+          lang={otherLocale}
+          aria-label={t.switchLabel}
+          class="lang-switch tabular"
         >
-      </li>
-      <li>
-        <a transition:name={currentUrl !== "/talks/" ? "talks-title" : undefined} class='p-4 dark:text-light block text-lg' href='/talks'>Talks</a>
-      </li>
-      <li>
-        <button
-          aria-label='theme-button'
-          id='theme-button'
-          class='dark:text-light rounded-lg p-4 ml-2 bg-slate-100 dark:bg-[#202020]'
-        ></button>
+          {t.switchTo}
+        </a>
       </li>
     </ul>
   </nav>
 </header>
 
-<script is:inline>
-  const moon = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-  const sun = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
-
-  let isDark;
-
-  function initTheme() {
-    const themeButton = document.getElementById('theme-button');
-    const browserTheme = document.querySelector('[name="theme-color"]');
-
-    const theme = (() => {
-      if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-        return localStorage.getItem('theme');
-      }
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-      return 'light';
-    })();
-
-    if (theme === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-      isDark = true;
-      themeButton.innerHTML = moon;
-      browserTheme.content = '#FFFFFF';
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      isDark = false;
-      themeButton.innerHTML = sun;
-      browserTheme.content = '#111111';
-    }
-    window.localStorage.setItem('theme', theme);
+<style>
+  .brand-mark {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
   }
-
-  const darkModeHandler = () => {
-    const themeButton = document.getElementById('theme-button');
-    const browserTheme = document.querySelector('[name="theme-color"]');
-
-    if (isDark) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      localStorage.theme = 'dark';
-      isDark = false;
-      themeButton.innerHTML = sun;
-      browserTheme.content = '#111111';
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
-      localStorage.theme = 'light';
-      isDark = true;
-      themeButton.innerHTML = moon;
-      browserTheme.content = '#FFFFFF';
+  .brand-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: rgb(var(--accent));
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .brand-alien {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    line-height: 1;
+    transform: scale(0) rotate(-30deg);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .brand-hello {
+    opacity: 0;
+    transform: translateX(-0.4rem);
+    transition: opacity 0.3s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .brand:hover .brand-dot,
+  .brand:focus-visible .brand-dot {
+    transform: scale(0);
+  }
+  .brand:hover .brand-alien,
+  .brand:focus-visible .brand-alien {
+    transform: scale(1) rotate(0deg);
+  }
+  .brand:hover .brand-hello,
+  .brand:focus-visible .brand-hello {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 40rem) {
+    .brand-hello {
+      display: none;
     }
-  };
-
-  // Run on initial page load and after each view transition navigation
-  document.addEventListener('astro:page-load', () => {
-    initTheme();
-    const themeButton = document.getElementById('theme-button');
-    themeButton.addEventListener('click', darkModeHandler);
-  });
-</script>
+  }
+  :global(.nav-link) {
+    text-decoration: none;
+    background: linear-gradient(rgb(var(--ink)), rgb(var(--ink))) no-repeat left bottom / 0 2px;
+    padding-bottom: 2px;
+    transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :global(.nav-link:hover),
+  :global(.nav-link[aria-current="page"]) {
+    background-size: 100% 2px;
+  }
+  .lang-switch {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgb(var(--rule));
+    border-radius: 999px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .lang-switch:hover {
+    border-color: rgb(var(--ink));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-dot,
+    .brand-alien,
+    .brand-hello,
+    :global(.nav-link) {
+      transition: none;
+    }
+  }
+</style>

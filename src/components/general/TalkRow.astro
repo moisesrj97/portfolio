@@ -1,0 +1,40 @@
+---
+import ExternalLink from "@components/general/ExternalLink.astro";
+import { formatDay, getLocale, useTranslations } from "@i18n";
+import type { ITalk } from "@types";
+
+interface Props {
+	talk: ITalk;
+	showYear?: boolean;
+}
+
+const { talk, showYear = false } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+<li class="grid gap-x-12 gap-y-1 border-t border-rule py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
+  <p class="tabular text-ink-soft">
+    <time datetime={talk.date.toISOString().slice(0, 10)}>
+      {formatDay(talk.date, locale)}{showYear && ` ${talk.date.getUTCFullYear()}`}
+    </time>
+  </p>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+    <div class="max-w-[52ch]">
+      <h3 class="text-[1.25rem] font-semibold leading-snug tracking-[-0.015em]">{talk.title}</h3>
+      <p class="text-ink-soft">{talk.place}</p>
+    </div>
+    {
+      (talk.slides || talk.video) && (
+        <p class="flex gap-5">
+          {talk.slides && (
+            <ExternalLink href={talk.slides} context={talk.title}>{t.slides}</ExternalLink>
+          )}
+          {talk.video && (
+            <ExternalLink href={talk.video} context={talk.title}>{t.video}</ExternalLink>
+          )}
+        </p>
+      )
+    }
+  </div>
+</li>

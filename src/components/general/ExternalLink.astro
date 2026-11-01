@@ -1,0 +1,17 @@
+---
+import Arrow from "@components/icons/Arrow.astro";
+import { getLocale, useTranslations } from "@i18n";
+
+interface Props {
+	href: string;
+	class?: string;
+	context?: string;
+}
+
+const { href, class: className = "link", context } = Astro.props;
+const t = useTranslations(getLocale(Astro.currentLocale));
+---
+
+<a href={href} class={className} target="_blank" rel="noopener noreferrer">
+  <slot /><span class="sr-only">{context ? ` ${context}` : ""} {t.opensNewTab}</span><Arrow direction="up-right" />
+</a>

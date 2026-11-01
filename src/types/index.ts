@@ -1,37 +1,51 @@
+export type Locale = "en" | "es";
+
+export type Localized<T = string> = Record<Locale, T>;
+
 export interface IMetaHead {
 	title: string;
 	description: string;
 	ogImageUrl: string;
 }
 
-export interface IHeroProps {
-	name: string;
-	about: string;
+export interface IExperience {
+	company: string;
+	role: Localized;
+	location: Localized;
+	startDate: string;
+	endDate?: string;
+	description: Localized<string[]>;
 }
 
-export interface IExperience {
-	name: string;
-	location: string;
-	startDate: string;
-	endDate: string;
-	description: string[];
-}
-export interface IExperiences {
-	title: string;
-	details: IExperience[];
+export interface IEducation {
+	name: Localized;
+	school: string;
+	startYear: string;
+	endYear?: string;
+	description?: Localized;
 }
 
 export interface IProject {
 	title: string;
+	description: Localized;
 	isFeatured: boolean;
-	thumbnail: string;
+	isArchived: boolean;
 	githubUrl: string;
-	liveUrl: string;
-}
-export interface IProjects {
-	projects: IProject[];
+	liveUrl?: string;
 }
 
-export interface IProjectDetails {
-	projectDetail: IProject;
+export interface ITalk {
+	title: string;
+	date: Date;
+	place: string;
+	slides?: string;
+	video?: string;
+}
+
+export interface IStage {
+	id: "craft" | "product" | "ai";
+	name: Localized;
+	period: Localized;
+	summary: Localized;
+	evidence: Localized<string[]>;
 }
