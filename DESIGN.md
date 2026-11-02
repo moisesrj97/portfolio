@@ -169,7 +169,7 @@ The palette is graphite on warm-neutral paper with one hot vermilion. Every colo
 
 Every horizontal band is one `page-x` container: centred, max width 88rem, with side padding of 20px, then 40px from 640px and 64px from 1024px. Nothing breaks out of it.
 
-The page rhythm is vertical and generous. Sections open 96px apart (128px from 640px). The section title sits 48px above its list. The footer is set off by 128px to 160px and opens on its own hairline with 64px above the content. The home hero fills the viewport (100svh minus the nav) and pins identity bottom-left and the stage index bottom-right from 1024px; below that the stage index stacks under the identity. Below 40rem the hero line grows to fill the column (calc(15vw - 6px), so "product-minded" spans the width), the hero keeps the top/bottom split but caps at 36rem so no void opens on tall phones, and the monogram shrinks to 3.5rem, top-aligned with the identity text.
+The page rhythm is vertical and generous. Sections open 96px apart (128px from 640px). The section title sits 48px above its list. The footer is set off by 128px to 160px and opens on its own hairline with 64px above the content. The home hero fills the viewport (100svh minus the nav) and pins identity bottom-left and the stage index bottom-right from 1024px; below that the stage index stacks under the identity. Below 40rem the hero line grows to fill the column (calc(15vw - 6px), so "product-minded" spans the width), the hero still fills the first viewport (100svh minus the one-row nav) with the line on top and identity plus stage index pinned to the bottom, and the monogram shrinks to 3.5rem, top-aligned with the identity text.
 
 Fact rows use one grid: stacked on mobile, and from 768px a `3fr / 9fr` split with a 48px column gap. Meta (dates, status) goes on the left and content on the right. The approach section breaks the row grammar on purpose: from 768px it is three equal columns (Craft, + Product, + AI) divided by hairlines, each holding only a headline-size title and a one-line subtitle; on mobile the columns stack with a rule between them. Inside a row, the title block and its links sit on the same baseline and wrap with `space-between`.
 
@@ -195,7 +195,7 @@ Edges are square by default, because rows and sections have no corners to round.
 - **Focus:** A 2px vermilion outline at 3px offset with a 2px radius, applied globally.
 
 ### Navigation
-- **Brand:** A vermilion dot plus the name in weight 600. On hover or focus, the dot scales to zero, a 👽 spins in from scale 0 and -30deg, and a soft-graphite "Hi, earthling" slides in (hidden under 40rem). The motion uses `cubic-bezier(0.16, 1, 0.3, 1)` over 350ms to 450ms.
+- **Brand:** A vermilion dot plus the name in weight 600. On hover or focus, the dot scales to zero, a 👽 spins in from scale 0 and -30deg, and a soft-graphite "Hi, earthling" slides in (hidden under 40rem). Under 40rem the name is visually hidden (kept for screen readers) so the dot and the links share one row. The motion uses `cubic-bezier(0.16, 1, 0.3, 1)` over 350ms to 450ms.
 - **Nav links:** Body-size ink text with no underline at rest. A 2px ink bar wipes in from the left on hover and stays on for `aria-current="page"`.
 
 ### Fact Row (signature)
