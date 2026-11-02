@@ -224,7 +224,7 @@
       {
         "name": "ease-settle",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Expo-out easing for every state change: clause lighting, wipes, arrow nudge, brand swap."
+        "purpose": "Expo-out easing for every state change: wipes, arrow nudge, brand swap."
       },
       {
         "name": "clause-light",
@@ -305,7 +305,7 @@
       "name": "Stage Index",
       "kind": "custom",
       "refersTo": "stage-link",
-      "description": "Hero stage index that doubles as anchor nav: unlit, lit, and lit-now (vermilion) states.",
+      "description": "Hero stage index that doubles as anchor nav: ink stages with the current one in vermilion.",
       "html": "<ol class=\"ds-stages\"><li><a class=\"ds-stage\" data-lit href=\"#\"><span class=\"ds-stage-name\">Craft</span><span class=\"ds-stage-period\">2021 – 2024</span></a></li><li><a class=\"ds-stage\" data-lit href=\"#\"><span class=\"ds-stage-name\">Product</span><span class=\"ds-stage-period\">2024 – today</span></a></li><li><a class=\"ds-stage\" data-lit data-now href=\"#\"><span class=\"ds-stage-name\">AI</span><span class=\"ds-stage-period\">Now</span></a></li></ol>",
       "css": ":host { --paper: 247 247 244; --ink: 18 18 18; --ink-soft: 74 74 70; --unlit: 137 137 131; --rule: 214 214 207; --accent: 232 64 22; font-family: \"Bricolage Grotesque Variable\", system-ui, sans-serif; color: rgb(var(--ink)); } .ds-stages { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; } .ds-stage { display: flex; flex-direction: column; gap: 0.15rem; min-width: 6.5rem; padding-top: 0.75rem; border-top: 2px solid rgb(var(--rule)); color: rgb(var(--unlit)); text-decoration: none; transition: color 0.9s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.9s cubic-bezier(0.16, 1, 0.3, 1); } .ds-stage[data-lit] { color: rgb(var(--ink)); border-color: rgb(var(--ink)); } .ds-stage[data-lit][data-now] { border-color: rgb(var(--accent)); } .ds-stage[data-lit][data-now] .ds-stage-name { color: rgb(var(--accent)); } .ds-stage-name { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; } .ds-stage:hover .ds-stage-name { text-decoration: underline; text-decoration-thickness: 2px; } .ds-stage-period { font-size: 0.85rem; color: rgb(var(--ink-soft)); font-variant-numeric: tabular-nums; } .ds-stage:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 2px; }"
     },

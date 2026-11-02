@@ -14,14 +14,14 @@ User-pinned: no thematic metaphor/costume; minimal with energy carried by type; 
 
 ## Direction contract
 
-THESIS: One sentence that accumulates. The site states the craft → product → AI trajectory as three clauses of a single line that light up in order, so evolution reads as addition, never rupture. Refuses the category default of name-hero + adjectives + card grid, and refuses any costume.
+THESIS: One sentence that accumulates. The site states the craft → product → AI trajectory as three clauses of a single line, so evolution reads as addition, never rupture. Refuses the category default of name-hero + adjectives + card grid, and refuses any costume.
 
-OWN-WORLD: Near-white neutral ground, near-black ink, one vermilion accent used only for "now" and the single dot mark. One variable grotesque (Bricolage Grotesque) carries everything; display at tight tracking and heavy weight, text at its small optical size. Unread clauses sit in pale grey. Hairline rules, no cards, no shadows, no gradients, no icons beyond the essentials. Dark scheme follows the OS.
+OWN-WORLD: Near-white neutral ground, near-black ink, one vermilion accent used only for "now" and the single dot mark. One variable grotesque (Bricolage Grotesque) carries everything; display at tight tracking and heavy weight, text at its small optical size. Hairline rules, no cards, no shadows, no gradients, no icons beyond the essentials. Dark scheme follows the OS.
 
 STORY: Visitor learns who Moisés is and how he works in one line, sees the three stages backed by real roles, then finds experience, projects, talks, writing and contact without hunting.
 
-FIRST VIEWPORT: Small nav row (dot + name left; links right). The hero line fills ~75% width at display size, clause 1 ink, clauses 2–3 grey until lit. Bottom-left: round portrait slot + two lines of identity microcopy. Bottom-right: undated stage index Craft + Product + AI (layers of mindset, user request: "más una evolución de mindset" than stretches) with the latest in vermilion.
+FIRST VIEWPORT: Small nav row (dot + name left; links right). The hero line fills ~75% width at display size, all three clauses in ink. Bottom-left: round portrait slot + two lines of identity microcopy. Bottom-right: undated stage index Craft + Product + AI (layers of mindset, user request: "más una evolución de mindset" than stretches) with the latest in vermilion.
 
-FORM: Grounded direction authored with the user after two rejected rolls (user pinned "no metaphor, minimal, energetic"); not on the rolled list. seed:050714eaf9362bf0. Signature interaction: the hero clauses light in sequence on load (colour, weight and width settle from light/condensed to heavy), scrolling advances them, timers finish them for visitors who never scroll (user confirmed 2026-11-02: "Si, eso está bien" to the timer fallback so scanners who never scroll still see the full line). The stage index doubles as anchor navigation. Reduced motion shows the full line lit. Vermilion reserved for "now" and the dot; links underline in ink.
+FORM: Grounded direction authored with the user after two rejected rolls (user pinned "no metaphor, minimal, energetic"); not on the rolled list. seed:050714eaf9362bf0. The hero line is static: the lighting animation was built, then removed on every screen at the user's request (2026-11-02, first on mobile because it looked odd, then everywhere). The stage index doubles as anchor navigation. Vermilion reserved for "now" and the dot; links underline in ink.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

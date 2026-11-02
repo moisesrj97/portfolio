@@ -87,10 +87,8 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.body}"
   stage-link:
-    textColor: "{colors.unlit}"
-    width: "6.5rem"
-  stage-link-lit:
     textColor: "{colors.ink}"
+    width: "6.5rem"
   stage-link-now:
     textColor: "{colors.accent}"
   email-link:
@@ -112,9 +110,9 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Sentence That Lights Up"**
+**Creative North Star: "One Sentence That Accumulates"**
 
-The whole site is set in one variable grotesque on near-white paper, and the type carries all the energy. The signature move is the hero: a single line of three clauses that light up in order, each one shifting from pale, light and condensed to ink, heavy and wider, so the career reads as something adding up rather than starting over. Everything below that line is quiet hairline structure. Rows of facts sit on thin rules, with dates in a narrow left column and content on the right.
+The whole site is set in one variable grotesque on near-white paper, and the type carries all the energy. The signature move is the hero: a single line of three clauses, each on its own line at display scale, so the career reads as something adding up rather than starting over. It is static: no load animation. Everything below that line is quiet hairline structure. Rows of facts sit on thin rules, with dates in a narrow left column and content on the right.
 
 The page is sparse: large display type, generous section breaks, and no surfaces. Depth, colour and decoration are rationed so the type is never upstaged. The one vermilion means "now" or "this is me". Wit comes from microcopy, motion and a hidden alien, not from the visual system.
 
@@ -132,19 +130,19 @@ There are no cards, no drop shadows, no decorative colour gradients and no costu
 The palette is graphite on warm-neutral paper with one hot vermilion. Every colour is a space-separated RGB channel custom property (`--paper`, `--ink`, `--ink-soft`, `--unlit`, `--rule`, `--accent`), redefined under `prefers-color-scheme: dark` and consumed as `rgb(var(--x) / alpha)` through Tailwind.
 
 ### Primary
-- **Signal Vermilion** (accent; dark scheme: accent-dark): Marks the present and nothing else. It is the brand dot in the nav, the "now" dot after the current employer, the lit "AI" stage in the hero index and the "AI" layer title in the approach section. It also underlines one word of the hero line ("software" / "Software"), fading in once the whole line is lit. It is also used for text selection and the focus outline. In the light scheme it reaches about 3.8:1 on paper, so use it only on large or bold type and on non-text marks.
+- **Signal Vermilion** (accent; dark scheme: accent-dark): Marks the present and nothing else. It is the brand dot in the nav, the "now" dot after the current employer, the "AI" stage in the hero index and the "AI" layer title in the approach section. It also underlines one word of the hero line ("software"). It is also used for text selection and the focus outline. In the light scheme it reaches about 3.8:1 on paper, so use it only on large or bold type and on non-text marks.
 
 ### Neutral
-- **Graphite Ink** (ink / ink-dark): Headlines, body, lit clauses, active nav underline wipes, and the email fill on hover.
+- **Graphite Ink** (ink / ink-dark): Headlines, body, the hero line, active nav underline wipes, and the email fill on hover.
 - **Soft Graphite** (ink-soft / ink-soft-dark): Secondary text, including dates, locations, descriptions and the footer line.
-- **Unlit Grey** (unlit / unlit-dark): The resting colour of clauses and stages that have not lit yet, plus the scrollbar thumb. It sits below body-text contrast on purpose (about 3.4:1 on light paper), so use it only for display-size or bold large type in a temporary state.
+- **Unlit Grey** (unlit / unlit-dark): The "+" before each approach layer after the first, plus the scrollbar thumb. It sits below body-text contrast (about 3.4:1 on light paper), so use it only for display-size marks.
 - **Hairline** (rule / rule-dark): Every 1px row rule, the 2px resting bar above stage links, the monogram ring and the link underline at rest.
 - **Paper** (paper / paper-dark): The single ground. It also serves as reversed text on the email hover fill and on selection.
 
 ### Named Rules
 **The Now Rule.** Vermilion means "present tense" or "this is the brand". Use it for the current stage, current employer, brand dot, selection and focus. Never use it for a decorative fill, a button or a section heading.
 
-**The Unlit Rule.** Unlit grey is a state, not a text colour. It marks something that is about to become ink. Never use it to set body copy.
+**The Unlit Rule.** Unlit grey is for display-size marks, not text. Never use it to set body copy.
 
 ## Typography
 
@@ -165,7 +163,7 @@ The palette is graphite on warm-neutral paper with one hot vermilion. Every colo
 ### Named Rules
 **The One Family Rule.** Contrast comes from the variable axes (weight, width, optical size), never from a second typeface. Do not add a serif, a mono or a second display face.
 
-**The Lighting Rule.** On the home hero, clauses animate colour, weight and width together (unlit, 380, 78% to ink, 700, 88%) over 1.1s on `cubic-bezier(0.16, 1, 0.3, 1)`. Under 40rem and under reduced motion there is no lighting: the line renders fully lit from the start.
+**The Static Hero Rule.** The hero line renders in its final state on every screen: no load animation, no scroll-driven lighting (removed at the user's request). Motion lives only in interaction feedback.
 
 ## Layout
 
@@ -208,7 +206,7 @@ Edges are square by default, because rows and sections have no corners to round.
 
 ### Stage Index (signature)
 - **Structure:** Three stage links, each at least 6.5rem wide (under 40rem they share the row equally instead, so the index never forces sideways scroll), with a 2px top bar, and a name (1.35rem, 700), with no dates: the stages are layers of mindset that accumulate, not eras. They double as anchor navigation into the approach section, where every stage after the first is prefixed with an unlit "+".
-- **States:** Unlit means unlit text over a hairline bar. Lit means ink text over an ink bar. The final stage, once lit, turns its name and bar vermilion. Lighting tracks the hero clause sequence (0.9s transitions), and hovering underlines the name at 2px.
+- **States:** Ink text over an ink bar; the final stage turns its name and bar vermilion. Hovering underlines the name at 2px.
 
 ### Email Link
 - **Style:** The address at clamp(1.4rem, 3.4vw, 2.4rem), weight 600, -0.02em tracking, with a 0.08em ink underline drawn as a background.
