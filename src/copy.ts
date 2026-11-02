@@ -9,7 +9,11 @@ export const copy = {
 	heroMark: "software",
 	role: "Senior Software Engineer",
 	identity: "Senior Software Engineer at Genially.",
-	speaking: "talks on architecture, TDD, messaging and AI.",
+	alsoLove: {
+		lead: "I also love",
+		building: "building things",
+		talking: "talking about how to build them",
+	},
 	offKeyboard:
 		"Off the keyboard: animals, sport and one more game than I should.",
 	portraitAlt: "Portrait of Moisés Rodríguez",

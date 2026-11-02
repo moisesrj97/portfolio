@@ -12,7 +12,6 @@ const clauses = copy.heroClauses.map((clause) => {
 				after: clause.slice(at + copy.heroMark.length),
 			};
 });
-const talkCount = info.talks.length;
 const initials = info.name
 	.split(" ")
 	.map((word) => word[0])
@@ -37,7 +36,7 @@ const initials = info.name
       }
       <p class="max-w-[38ch] text-ink-soft">
         <span class="text-ink">{copy.identity}</span><br />
-        <a href="/talks" class="link">{talkCount} {copy.speaking}</a><br />
+        {copy.alsoLove.lead} <a href="#projects" class="link">{copy.alsoLove.building}</a> and <a href="#talks" class="link">{copy.alsoLove.talking}</a>.<br />
         {copy.offKeyboard}
       </p>
     </div>
