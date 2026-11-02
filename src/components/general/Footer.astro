@@ -1,23 +1,22 @@
 ---
 import ExternalLink from "@components/general/ExternalLink.astro";
+import { copy } from "@copy";
 import { info } from "@data";
-import { getLocale, useTranslations } from "@i18n";
 
-const t = useTranslations(getLocale(Astro.currentLocale));
 const email = info.socialMedia.email.replace("mailto:", "");
 
 const elsewhere = [
 	{ label: "GitHub", href: info.socialMedia.github },
 	{ label: "LinkedIn", href: info.socialMedia.linkedin },
-	{ label: t.nav.writing, href: info.socialMedia.writing },
+	{ label: copy.nav.writing, href: info.socialMedia.writing },
 ];
 ---
 
 <footer id="contact" class="page-x mt-32 pb-10 sm:mt-40">
   <div class="grid gap-10 border-t border-rule pt-16 md:grid-cols-[1fr_auto] md:items-end">
     <div>
-      <h2 class="section-title">{t.contactTitle}</h2>
-      <p class="mt-4 max-w-[46ch] text-ink-soft">{t.contactNote}</p>
+      <h2 class="section-title">{copy.contactTitle}</h2>
+      <p class="mt-4 max-w-[46ch] text-ink-soft">{copy.contactNote}</p>
       <a
         href={info.socialMedia.email}
         class="email mt-6 inline-block text-[clamp(1.4rem,3.4vw,2.4rem)] font-semibold tracking-[-0.02em]"
@@ -35,7 +34,7 @@ const elsewhere = [
       }
     </ul>
   </div>
-  <p class="mt-16 text-sm text-ink-soft">© {new Date().getFullYear()} {info.name}. {t.footer}</p>
+  <p class="mt-16 text-sm text-ink-soft">© {new Date().getFullYear()} {info.name}. {copy.footer}</p>
 </footer>
 
 <style>

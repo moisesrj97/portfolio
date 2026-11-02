@@ -1,19 +1,15 @@
 ---
-import { ui } from "@i18n";
+import { copy } from "@copy";
 import Layout from "@layouts/Layout.astro";
-
-const { en, es } = ui;
 ---
 
-<Layout title="404" description={en.notFoundBody}>
+<Layout title="404" description={copy.notFoundBody}>
   <section class="page-x flex min-h-[60vh] flex-col justify-center">
     <p class="abducted text-[clamp(4rem,12vw,8rem)] leading-none" aria-hidden="true">👽</p>
-    <h1 class="display mt-8 max-w-[14ch]">{en.notFoundTitle}</h1>
-    <p class="mt-4 max-w-[48ch] text-[1.2rem] text-ink-soft">{en.notFoundBody}</p>
-    <p class="mt-2 max-w-[48ch] text-ink-soft" lang="es">{es.notFoundTitle} {es.notFoundBody}</p>
-    <p class="mt-10 flex gap-6">
-      <a href="/" class="link">{en.notFoundBack}</a>
-      <a href="/es/" class="link" lang="es">{es.notFoundBack}</a>
+    <h1 class="display mt-8 max-w-[14ch]">{copy.notFoundTitle}</h1>
+    <p class="mt-4 max-w-[48ch] text-[1.2rem] text-ink-soft">{copy.notFoundBody}</p>
+    <p class="mt-10">
+      <a href="/" class="link">{copy.notFoundBack}</a>
     </p>
   </section>
 </Layout>

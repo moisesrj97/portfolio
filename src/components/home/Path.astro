@@ -1,13 +1,10 @@
 ---
+import { copy } from "@copy";
 import { info } from "@data";
-import { getLocale, useTranslations } from "@i18n";
-
-const locale = getLocale(Astro.currentLocale);
-const t = useTranslations(locale);
 ---
 
 <section id="path" class="page-x scroll-mt-8 pt-24 sm:pt-32">
-  <h2 class="section-title">{t.pathTitle}</h2>
+  <h2 class="section-title">{copy.pathTitle}</h2>
   <div class="mt-12 grid border-y border-rule md:grid-cols-3">
     {
       info.stages.map((stage, index) => {
@@ -19,9 +16,9 @@ const t = useTranslations(locale);
           >
             <h3 class:list={["layer-title", { "text-accent": isNow }]}>
               {index > 0 && <span class="layer-plus" aria-hidden="true">+</span>}
-              {stage.name[locale]}
+              {stage.name}
             </h3>
-            <p class="mt-5 text-[clamp(1.25rem,1.8vw,1.5rem)] font-semibold leading-snug tracking-[-0.015em]">{stage.summary[locale]}</p>
+            <p class="mt-5 text-[clamp(1.25rem,1.8vw,1.5rem)] font-semibold leading-snug tracking-[-0.015em]">{stage.summary}</p>
           </article>
         );
       })

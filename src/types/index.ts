@@ -1,7 +1,3 @@
-export type Locale = "en" | "es";
-
-export type Localized<T = string> = Record<Locale, T>;
-
 export interface IMetaHead {
 	title: string;
 	description: string;
@@ -10,24 +6,24 @@ export interface IMetaHead {
 
 export interface IExperience {
 	company: string;
-	role: Localized;
-	location: Localized;
+	role: string;
+	location: string;
 	startDate: string;
 	endDate?: string;
-	description: Localized<string[]>;
+	description: string[];
 }
 
 export interface IEducation {
-	name: Localized;
+	name: string;
 	school: string;
 	startYear: string;
 	endYear?: string;
-	description?: Localized;
+	description?: string;
 }
 
 export interface IProject {
 	title: string;
-	description: Localized;
+	description: string;
 	isFeatured: boolean;
 	isArchived: boolean;
 	githubUrl: string;
@@ -44,6 +40,6 @@ export interface ITalk {
 
 export interface IStage {
 	id: "craft" | "product" | "ai";
-	name: Localized;
-	summary: Localized;
+	name: string;
+	summary: string;
 }

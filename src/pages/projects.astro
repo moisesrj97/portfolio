@@ -1,5 +1,20 @@
 ---
-import Projects from "@views/Projects.astro";
+import ProjectRow from "@components/general/ProjectRow.astro";
+import { copy } from "@copy";
+import { info } from "@data";
+import Layout from "@layouts/Layout.astro";
+
+const projects = [...info.projects].sort(
+	(a, b) => Number(a.isArchived) - Number(b.isArchived),
+);
 ---
 
-<Projects />
+<Layout title={copy.projectsTitle} description={copy.projectsDescription}>
+  <section class="page-x pt-[min(10vh,5rem)]">
+    <h1 class="display" transition:name="projects-title">{copy.projectsTitle}</h1>
+    <p class="mt-6 max-w-[48ch] text-[1.2rem] text-ink-soft">{copy.projectsDescription}</p>
+    <ol class="mt-16 border-b border-rule">
+      {projects.map((project) => <ProjectRow project={project} />)}
+    </ol>
+  </section>
+</Layout>

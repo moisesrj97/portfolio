@@ -16,8 +16,7 @@
 			"@layouts/*": ["src/layouts/*"],
 			"@components/*": ["src/components/*"],
 			"@data": ["src/data/info"],
-			"@i18n": ["src/i18n/ui"],
-			"@views/*": ["src/views/*"],
+			"@copy": ["src/copy"],
 			"@types": ["src/types"]
 		}
 	}

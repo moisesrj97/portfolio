@@ -1,5 +1,30 @@
 ---
-import Talks from "@views/Talks.astro";
+import TalkRow from "@components/general/TalkRow.astro";
+import { copy } from "@copy";
+import { info } from "@data";
+import Layout from "@layouts/Layout.astro";
+
+const sorted = [...info.talks].sort(
+	(a, b) => b.date.getTime() - a.date.getTime(),
+);
+const years = [...new Set(sorted.map((talk) => talk.date.getUTCFullYear()))];
 ---
 
-<Talks />
+<Layout title={copy.talksTitle} description={copy.talksDescription}>
+  <section class="page-x pt-[min(10vh,5rem)]">
+    <h1 class="display" transition:name="talks-title">{copy.talksTitle}</h1>
+    <p class="mt-6 max-w-[48ch] text-[1.2rem] text-ink-soft">{copy.talksDescription}</p>
+    {
+      years.map((year) => (
+        <section class="mt-16">
+          <h2 class="tabular text-[2rem] font-bold tracking-[-0.03em]">{year}</h2>
+          <ol class="mt-4 border-b border-rule">
+            {sorted
+              .filter((talk) => talk.date.getUTCFullYear() === year)
+              .map((talk) => <TalkRow talk={talk} />)}
+          </ol>
+        </section>
+      ))
+    }
+  </section>
+</Layout>

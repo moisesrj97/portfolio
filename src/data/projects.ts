@@ -3,10 +3,7 @@ import type { IProject } from "@types";
 export const projects: IProject[] = [
 	{
 		title: "Gomander",
-		description: {
-			en: "Command your development workflow.",
-			es: "Gestiona los comandos de tu flujo de desarrollo.",
-		},
+		description: "Command your development workflow.",
 		isFeatured: true,
 		isArchived: false,
 		githubUrl: "https://github.com/lazylabz/gomander-app",
@@ -14,30 +11,21 @@ export const projects: IProject[] = [
 	},
 	{
 		title: "Express-o-Matic",
-		description: {
-			en: "A tool for quickly generating Express applications.",
-			es: "Una herramienta para generar aplicaciones Express en un momento.",
-		},
+		description: "A tool for quickly generating Express applications.",
 		isFeatured: true,
 		isArchived: true,
 		githubUrl: "https://github.com/moisesrj97/express-o-matic",
 	},
 	{
 		title: "dotenv-switch",
-		description: {
-			en: "A tool for quickly changing between .env values.",
-			es: "Una herramienta para cambiar rápidamente entre valores de .env.",
-		},
+		description: "A tool for quickly changing between .env values.",
 		isFeatured: true,
 		isArchived: true,
 		githubUrl: "https://github.com/moisesrj97/dotenv-switch",
 	},
 	{
 		title: "Nats GUI",
-		description: {
-			en: "A graphical interface for NATS events to ease development.",
-			es: "Una interfaz gráfica para eventos de NATS que facilita el desarrollo.",
-		},
+		description: "A graphical interface for NATS events to ease development.",
 		isFeatured: true,
 		isArchived: true,
 		githubUrl: "https://github.com/moisesrj97/nats-gui",

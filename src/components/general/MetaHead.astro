@@ -1,14 +1,11 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { info } from "@data";
-import { getLocale, locales, localizePath, unlocalizePath } from "@i18n";
 import type { IMetaHead } from "@types";
 
 const { title, description, ogImageUrl } = Astro.props as IMetaHead;
-const locale = getLocale(Astro.currentLocale);
 const site = Astro.site ?? new URL("https://moisesrj.dev/");
 const canonical = new URL(Astro.url.pathname, site).href;
-const routePath = unlocalizePath(Astro.url.pathname);
 const fullTitle = `${title} · ${info.name}`;
 const ogImage = new URL(ogImageUrl, site).href;
 ---
@@ -28,19 +25,13 @@ const ogImage = new URL(ogImageUrl, site).href;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{
-  locales.map((alt) => (
-    <link rel="alternate" hreflang={alt} href={new URL(localizePath(alt, routePath), site).href} />
-  ))
-}
-<link rel="alternate" hreflang="x-default" href={new URL(routePath, site).href} />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:locale" content={locale === "es" ? "es_ES" : "en_GB"} />
+<meta property="og:locale" content="en_GB" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />

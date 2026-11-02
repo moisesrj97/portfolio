@@ -2,7 +2,6 @@
 import Footer from "@components/general/Footer.astro";
 import MetaHead from "@components/general/MetaHead.astro";
 import Navbar from "@components/general/Navbar.astro";
-import { getLocale, useTranslations } from "@i18n";
 import "../styles/style.css";
 
 interface Props {
@@ -11,11 +10,10 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const t = useTranslations(getLocale(Astro.currentLocale));
 ---
 
 <!doctype html>
-<html lang={t.htmlLang}>
+<html lang="en">
   <head>
     <MetaHead title={title} description={description} ogImageUrl="/assets/images/profile.png" />
   </head>

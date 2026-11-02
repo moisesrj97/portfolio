@@ -86,10 +86,6 @@ components:
   nav-link:
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-  lang-switch:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0.2rem 0.5rem"
   stage-link:
     textColor: "{colors.unlit}"
     width: "6.5rem"
@@ -142,7 +138,7 @@ The palette is graphite on warm-neutral paper with one hot vermilion. Every colo
 - **Graphite Ink** (ink / ink-dark): Headlines, body, lit clauses, active nav underline wipes, and the email fill on hover.
 - **Soft Graphite** (ink-soft / ink-soft-dark): Secondary text, including dates, locations, descriptions and the footer line.
 - **Unlit Grey** (unlit / unlit-dark): The resting colour of clauses and stages that have not lit yet, plus the scrollbar thumb. It sits below body-text contrast on purpose (about 3.4:1 on light paper), so use it only for display-size or bold large type in a temporary state.
-- **Hairline** (rule / rule-dark): Every 1px row rule, the 2px resting bar above stage links, the language-switch border, the monogram ring and the link underline at rest.
+- **Hairline** (rule / rule-dark): Every 1px row rule, the 2px resting bar above stage links, the monogram ring and the link underline at rest.
 - **Paper** (paper / paper-dark): The single ground. It also serves as reversed text on the email hover fill and on selection.
 
 ### Named Rules
@@ -190,7 +186,7 @@ The system is completely flat. There are no box-shadows, no tonal surface layers
 
 ## Shapes
 
-Edges are square by default, because rows and sections have no corners to round. Rounding is used only in two places. Fully round pills (999px) are for small marks: the brand dot, the now dot, the monogram or portrait disc, and the language switch. A 2px radius softens the focus outline. Lines are the main geometric material: 1px rules, 2px stage bars and underline wipes, and 1.5px strokes for the details plus/minus. Icons are one hand-drawn SVG arrow (16px viewBox, 1.6 stroke, round caps), rotated -45deg for external links.
+Edges are square by default, because rows and sections have no corners to round. Rounding is used only in two places. Fully round pills (999px) are for small marks: the brand dot, the now dot, and the monogram or portrait disc. A 2px radius softens the focus outline. Lines are the main geometric material: 1px rules, 2px stage bars and underline wipes, and 1.5px strokes for the details plus/minus. Icons are one hand-drawn SVG arrow (16px viewBox, 1.6 stroke, round caps), rotated -45deg for external links.
 
 ## Components
 
@@ -203,7 +199,6 @@ Edges are square by default, because rows and sections have no corners to round.
 ### Navigation
 - **Brand:** A vermilion dot plus the name in weight 600. On hover or focus, the dot scales to zero, a 👽 spins in from scale 0 and -30deg, and a soft-graphite "Hi, earthling" slides in (hidden under 40rem). The motion uses `cubic-bezier(0.16, 1, 0.3, 1)` over 350ms to 450ms.
 - **Nav links:** Body-size ink text with no underline at rest. A 2px ink bar wipes in from the left on hover and stays on for `aria-current="page"`.
-- **Language switch:** A small pill (0.85rem, weight 600, +0.04em tracking, tabular figures) with a hairline border that turns ink on hover. It always sits last in the nav.
 
 ### Fact Row (signature)
 - **Structure:** A list item with a 1px hairline top rule, 24px vertical padding (28px for experience), and the 3fr/9fr meta/content grid.

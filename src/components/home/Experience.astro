@@ -1,10 +1,7 @@
 ---
+import { copy, formatMonth } from "@copy";
 import { info } from "@data";
-import { formatMonth, getLocale, useTranslations } from "@i18n";
 import type { IExperience } from "@types";
-
-const locale = getLocale(Astro.currentLocale);
-const t = useTranslations(locale);
 
 type CompanyStint = {
 	company: string;
@@ -21,17 +18,17 @@ const stints = info.experience.reduce<CompanyStint[]>(
 		const previous = acc.at(-1);
 		if (previous && previous.company === job.company) {
 			previous.startDate = job.startDate;
-			previous.roles.unshift(job.role[locale]);
-			previous.description.push(...job.description[locale]);
+			previous.roles.unshift(job.role);
+			previous.description.push(...job.description);
 			return acc;
 		}
 		acc.push({
 			company: job.company,
-			location: job.location[locale],
+			location: job.location,
 			startDate: job.startDate,
 			endDate: job.endDate,
-			roles: [job.role[locale]],
-			description: [...job.description[locale]],
+			roles: [job.role],
+			description: [...job.description],
 		});
 		return acc;
 	},
@@ -40,13 +37,13 @@ const stints = info.experience.reduce<CompanyStint[]>(
 ---
 
 <section id="experience" class="page-x pt-24 sm:pt-32">
-  <h2 class="section-title">{t.experienceTitle}</h2>
+  <h2 class="section-title">{copy.experienceTitle}</h2>
   <ol class="mt-12 border-b border-rule">
     {
       stints.map((stint) => (
         <li class="grid gap-x-12 gap-y-2 border-t border-rule py-7 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
           <p class="tabular text-ink-soft">
-            {formatMonth(stint.startDate, locale)} – {stint.endDate ? formatMonth(stint.endDate, locale) : t.present}
+            {formatMonth(stint.startDate)} – {stint.endDate ? formatMonth(stint.endDate) : copy.present}
           </p>
           <div>
             <h3 class="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em]">
@@ -57,7 +54,7 @@ const stints = info.experience.reduce<CompanyStint[]>(
             <p class="text-ink-soft">{stint.location}</p>
             {stint.description.length > 0 && (
               <details class="mt-4">
-                <summary class="link w-fit cursor-pointer text-ink-soft">{t.details}</summary>
+                <summary class="link w-fit cursor-pointer text-ink-soft">{copy.details}</summary>
                 <ul class="mt-4 max-w-[68ch] space-y-2 text-ink-soft">
                   {stint.description.map((item) => (
                     <li>{item}</li>

@@ -1,36 +1,28 @@
 ---
 import ExternalLink from "@components/general/ExternalLink.astro";
+import { copy } from "@copy";
 import { info } from "@data";
-import {
-	getLocale,
-	localizePath,
-	unlocalizePath,
-	useTranslations,
-} from "@i18n";
 
-const locale = getLocale(Astro.currentLocale);
-const t = useTranslations(locale);
-const otherLocale = locale === "en" ? "es" : "en";
-const routePath = unlocalizePath(Astro.url.pathname).replace(/\/$/, "") || "/";
+const routePath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const links = [
 	{
-		href: `${localizePath(locale, "/")}#path`,
-		label: t.nav.path,
+		href: "/#path",
+		label: copy.nav.path,
 		route: "#path",
 	},
 	{
-		href: localizePath(locale, "/projects"),
-		label: t.nav.projects,
+		href: "/projects",
+		label: copy.nav.projects,
 		route: "/projects",
 	},
-	{ href: localizePath(locale, "/talks"), label: t.nav.talks, route: "/talks" },
+	{ href: "/talks", label: copy.nav.talks, route: "/talks" },
 ];
 ---
 
 <header class="page-x flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 sm:py-8">
   <a
-    href={localizePath(locale, "/")}
+    href="/"
     class="brand group relative inline-flex items-center gap-3 font-semibold no-underline"
     transition:name="site-name"
   >
@@ -39,7 +31,7 @@ const links = [
       <span class="brand-alien">👽</span>
     </span>
     <span>{info.name}</span>
-    <span class="brand-hello text-ink-soft font-normal" aria-hidden="true" data-alien-lines={JSON.stringify(t.alienLines)}>{t.alienLines[0]}</span>
+    <span class="brand-hello text-ink-soft font-normal" aria-hidden="true" data-alien-lines={JSON.stringify(copy.alienLines)}>{copy.alienLines[0]}</span>
   </a>
 
   <nav aria-label="Main">
@@ -58,18 +50,7 @@ const links = [
         ))
       }
       <li>
-        <ExternalLink href={info.socialMedia.writing} class="nav-link">{t.nav.writing}</ExternalLink>
-      </li>
-      <li>
-        <a
-          href={localizePath(otherLocale, routePath)}
-          hreflang={otherLocale}
-          lang={otherLocale}
-          aria-label={t.switchLabel}
-          class="lang-switch tabular"
-        >
-          {t.switchTo}
-        </a>
+        <ExternalLink href={info.socialMedia.writing} class="nav-link">{copy.nav.writing}</ExternalLink>
       </li>
     </ul>
   </nav>
@@ -138,20 +119,6 @@ const links = [
   :global(.nav-link:hover),
   :global(.nav-link[aria-current="page"]) {
     background-size: 100% 2px;
-  }
-  .lang-switch {
-    display: inline-block;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-    padding: 0.2rem 0.5rem;
-    border: 1px solid rgb(var(--rule));
-    border-radius: 999px;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .lang-switch:hover {
-    border-color: rgb(var(--ink));
   }
   @media (prefers-reduced-motion: reduce) {
     .brand-dot,

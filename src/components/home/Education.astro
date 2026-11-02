@@ -1,25 +1,22 @@
 ---
+import { copy } from "@copy";
 import { info } from "@data";
-import { getLocale, useTranslations } from "@i18n";
-
-const locale = getLocale(Astro.currentLocale);
-const t = useTranslations(locale);
 ---
 
 <section id="education" class="page-x pt-24 sm:pt-32">
-  <h2 class="section-title">{t.educationTitle}</h2>
+  <h2 class="section-title">{copy.educationTitle}</h2>
   <ol class="mt-12 border-b border-rule">
     {
       info.education.map((item) => (
         <li class="grid gap-x-12 gap-y-1 border-t border-rule py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
           <p class="tabular text-ink-soft">
-            {item.endYear === item.startYear ? item.startYear : `${item.startYear} – ${item.endYear ?? t.present}`}
+            {item.endYear === item.startYear ? item.startYear : `${item.startYear} – ${item.endYear ?? copy.present}`}
           </p>
           <div>
-            <h3 class="text-[1.25rem] font-semibold leading-tight tracking-[-0.015em]">{item.name[locale]}</h3>
+            <h3 class="text-[1.25rem] font-semibold leading-tight tracking-[-0.015em]">{item.name}</h3>
             <p class="text-ink-soft">
               {item.school}
-              {item.description && <span> · {item.description[locale]}</span>}
+              {item.description && <span> · {item.description}</span>}
             </p>
           </div>
         </li>

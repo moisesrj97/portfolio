@@ -1,11 +1,9 @@
 ---
+import { copy } from "@copy";
 import { info } from "@data";
-import { getLocale, useTranslations } from "@i18n";
 
-const locale = getLocale(Astro.currentLocale);
-const t = useTranslations(locale);
-const markedClause = t.heroClauses.findIndex((clause) =>
-	clause.includes(t.heroMark),
+const markedClause = copy.heroClauses.findIndex((clause) =>
+	clause.includes(copy.heroMark),
 );
 const initials = info.name
 	.split(" ")
@@ -15,13 +13,13 @@ const initials = info.name
 
 <section class="page-x hero flex flex-col justify-between pb-10 pt-[min(14vh,8rem)] sm:pb-14">
   <h1 class="display hero-line" data-hero-line>
-    {t.heroClauses.map((clause, index) => (
+    {copy.heroClauses.map((clause, index) => (
       <span class="clause" data-clause={index + 1}>
         {index === markedClause ? (
           <>
-            {clause.slice(0, clause.indexOf(t.heroMark))}
-            <span class="clause-mark">{t.heroMark}</span>
-            {clause.slice(clause.indexOf(t.heroMark) + t.heroMark.length)}
+            {clause.slice(0, clause.indexOf(copy.heroMark))}
+            <span class="clause-mark">{copy.heroMark}</span>
+            {clause.slice(clause.indexOf(copy.heroMark) + copy.heroMark.length)}
           </>
         ) : (
           clause
@@ -34,18 +32,18 @@ const initials = info.name
     <div class="flex items-center gap-5">
       {
         info.portrait ? (
-          <img src={info.portrait} alt={t.portraitAlt} width="88" height="88" class="h-[5.5rem] w-[5.5rem] rounded-full object-cover" />
+          <img src={info.portrait} alt={copy.portraitAlt} width="88" height="88" class="h-[5.5rem] w-[5.5rem] rounded-full object-cover" />
         ) : (
           <span class="monogram" aria-hidden="true">{initials}</span>
         )
       }
       <p class="max-w-[38ch] text-ink-soft">
-        <span class="text-ink">{t.identity}</span><br />
-        {t.offKeyboard}
+        <span class="text-ink">{copy.identity}</span><br />
+        {copy.offKeyboard}
       </p>
     </div>
 
-    <ol class="stage-index flex gap-6 sm:gap-8" aria-label={t.pathTitle}>
+    <ol class="stage-index flex gap-6 sm:gap-8" aria-label={copy.pathTitle}>
       {info.stages.map((stage, index) => (
         <li>
           <a
@@ -55,7 +53,7 @@ const initials = info.name
             data-now={index === info.stages.length - 1 ? "" : undefined}
             data-lit
           >
-            <span class="stage-name">{stage.name[locale]}</span>
+            <span class="stage-name">{stage.name}</span>
           </a>
         </li>
       ))}

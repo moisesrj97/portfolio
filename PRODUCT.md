@@ -25,7 +25,7 @@ The site must also tell a trajectory: from classic software craftsmanship (Codur
 - Visitors arrive from LinkedIn, GitHub, talk slides and event pages.
 
 ## Capabilities and Constraints
-- Must be bilingual ES/EN, delivered in the same body of work as the redesign (user decision, against the recommendation to split it).
+- English only. A Spanish version was built and then dropped by the user; long-form Spanish writing lives on the companion site.
 - Astro view transitions between pages must be kept.
 - Content stays data-driven in `src/data/` with types in `src/types/`.
 - Stack: Astro 5, Tailwind 3, Biome, pnpm.
@@ -47,4 +47,4 @@ The site must also tell a trajectory: from classic software craftsmanship (Codur
 2. Approachable over impressive: humour and warmth are part of the content, not decoration.
 3. Talks are supporting evidence, not the headline: the person and the craft-to-product-and-AI trajectory lead.
 4. Both audiences in one pass: a recruiter scanning and a community member browsing should each find their path within one screen.
-4. Content stays cheap to update: adding a talk or job is a data-file edit, in both languages.
+4. Content stays cheap to update: adding a talk or job is a data-file edit.
