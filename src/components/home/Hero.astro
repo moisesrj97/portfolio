@@ -18,7 +18,7 @@ const initials = info.name
 	.join("");
 ---
 
-<section class="page-x hero flex flex-col justify-between pb-10 pt-8 sm:pb-14 sm:pt-[min(14vh,8rem)]">
+<section class="page-x hero flex flex-col justify-between pb-10 pt-14 sm:pb-14 sm:pt-[min(14vh,8rem)]">
   <h1 class="display hero-line">
     {clauses.map(({ before, mark, after }) => (
       <span class="clause">{before}{mark && <span class="clause-mark">{mark}</span>}{after} </span>
