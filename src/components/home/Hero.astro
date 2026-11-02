@@ -62,7 +62,7 @@ const initials = info.name
   <script is:inline>
     (() => {
       const line = document.querySelector("[data-hero-line]");
-      if (!line || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!line || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 40rem)").matches) {
         return;
       }
       const hero = line.parentElement;
@@ -133,13 +133,6 @@ const initials = info.name
     color: rgb(var(--unlit));
     font-weight: 380;
     font-stretch: 78%;
-  }
-  @media (max-width: 40rem) {
-    /* Narrow lines rewrap if the width axis animates, which would shove the row below. */
-    [data-step] .clause {
-      font-weight: 700;
-      font-stretch: 88%;
-    }
   }
   [data-step="1"] [data-clause="1"],
   [data-step="2"] [data-clause="1"],

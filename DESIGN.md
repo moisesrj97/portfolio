@@ -165,7 +165,7 @@ The palette is graphite on warm-neutral paper with one hot vermilion. Every colo
 ### Named Rules
 **The One Family Rule.** Contrast comes from the variable axes (weight, width, optical size), never from a second typeface. Do not add a serif, a mono or a second display face.
 
-**The Lighting Rule.** On the home hero, clauses animate colour, weight and width together (unlit, 380, 78% to ink, 700, 88%) over 1.1s on `cubic-bezier(0.16, 1, 0.3, 1)`. Under 40rem the weight and width stay fixed at 700 and 88% and only the colour lights, so lines do not rewrap. Under reduced motion the line renders fully lit.
+**The Lighting Rule.** On the home hero, clauses animate colour, weight and width together (unlit, 380, 78% to ink, 700, 88%) over 1.1s on `cubic-bezier(0.16, 1, 0.3, 1)`. Under 40rem and under reduced motion there is no lighting: the line renders fully lit from the start.
 
 ## Layout
 
