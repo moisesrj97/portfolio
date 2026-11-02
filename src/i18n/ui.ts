@@ -56,8 +56,7 @@ export const ui = {
 		video: "Video",
 		writingNote: "Long-form writing, in Spanish",
 		contactTitle: "Let's talk.",
-		contactNote:
-			"Hiring, a talk, or a chat about tests and AI: my inbox is open.",
+		contactNote: "Hiring, a talk, or a chat: my inbox is open.",
 		footer: "Handmade in Alcalá de Henares, with a little help from AI.",
 		projectsDescription: "Side projects and tools I have built.",
 		talksDescription:
@@ -120,7 +119,7 @@ export const ui = {
 		writingNote: "Artículos largos, en español",
 		contactTitle: "Hablemos.",
 		contactNote:
-			"Para contratar, para una charla o para hablar de tests e IA: mi bandeja está abierta.",
+			"Para contratar, para una charla o para charlar sin más: mi bandeja está abierta.",
 		footer: "Hecho a mano en Alcalá de Henares, con un poco de ayuda de la IA.",
 		projectsDescription:
 			"Proyectos personales y herramientas que he construido.",
