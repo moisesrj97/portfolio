@@ -5,7 +5,7 @@ import Navbar from "@components/general/Navbar.astro";
 import "../styles/style.css";
 
 interface Props {
-	title: string;
+	title?: string;
 	description: string;
 }
 
@@ -15,7 +15,7 @@ const { title, description } = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
-    <MetaHead title={title} description={description} ogImageUrl="/assets/images/profile.png" />
+    <MetaHead title={title} description={description} ogImageUrl="/og.png" />
   </head>
   <body class="flex min-h-screen flex-col">
     <Navbar />

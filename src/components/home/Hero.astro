@@ -2,9 +2,17 @@
 import { copy } from "@copy";
 import { info } from "@data";
 
-const markedClause = copy.heroClauses.findIndex((clause) =>
-	clause.includes(copy.heroMark),
-);
+const clauses = copy.heroClauses.map((clause) => {
+	const at = clause.indexOf(copy.heroMark);
+	return at === -1
+		? { before: clause, mark: "", after: "" }
+		: {
+				before: clause.slice(0, at),
+				mark: copy.heroMark,
+				after: clause.slice(at + copy.heroMark.length),
+			};
+});
+const talkCount = info.talks.length;
 const initials = info.name
 	.split(" ")
 	.map((word) => word[0])
@@ -13,22 +21,12 @@ const initials = info.name
 
 <section class="page-x hero flex flex-col justify-between pb-10 pt-[min(14vh,8rem)] sm:pb-14">
   <h1 class="display hero-line" data-hero-line>
-    {copy.heroClauses.map((clause, index) => (
-      <span class="clause" data-clause={index + 1}>
-        {index === markedClause ? (
-          <>
-            {clause.slice(0, clause.indexOf(copy.heroMark))}
-            <span class="clause-mark">{copy.heroMark}</span>
-            {clause.slice(clause.indexOf(copy.heroMark) + copy.heroMark.length)}
-          </>
-        ) : (
-          clause
-        )}{" "}
-      </span>
+    {clauses.map(({ before, mark, after }, index) => (
+      <span class="clause" data-clause={index + 1}>{before}{mark && <span class="clause-mark">{mark}</span>}{after} </span>
     ))}
   </h1>
 
-  <div class="mt-16 grid gap-10 sm:mt-20 md:grid-cols-[1fr_auto] md:items-end">
+  <div class="mt-16 grid grid-cols-[minmax(0,1fr)] gap-10 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
     <div class="flex items-center gap-5">
       {
         info.portrait ? (
@@ -39,6 +37,7 @@ const initials = info.name
       }
       <p class="max-w-[38ch] text-ink-soft">
         <span class="text-ink">{copy.identity}</span><br />
+        <a href="/talks" class="link">{talkCount} {copy.speaking}</a><br />
         {copy.offKeyboard}
       </p>
     </div>
@@ -182,6 +181,18 @@ const initials = info.name
   .stage-link:hover .stage-name {
     text-decoration: underline;
     text-decoration-thickness: 2px;
+  }
+  @media (max-width: 40rem) {
+    .stage-index {
+      gap: 1rem;
+    }
+    .stage-index > li {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .stage-link {
+      min-width: 0;
+    }
   }
   .stage-name {
     font-size: 1.35rem;

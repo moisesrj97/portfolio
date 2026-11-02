@@ -156,7 +156,7 @@ The palette is graphite on warm-neutral paper with one hot vermilion. Every colo
 ### Hierarchy
 - **Hero** (700, clamp(2.6rem, 8.6vw, 8.5rem), 0.96, 88% width): The home hero line only. Its three clauses each sit on their own line.
 - **Display** (700, clamp(2.6rem, 6.6vw, 6rem), 0.98, -0.035em, 88% width): Page H1 on /projects, /talks and 404.
-- **Headline** (700, clamp(2rem, 4vw, 3.25rem), 1, -0.03em, 88% width): Section titles (Experience, Projects, Latest talks, Education, contact "Let's talk.").
+- **Headline** (700, clamp(2rem, 4vw, 3.25rem), 1, -0.03em, 88% width): Section titles (Experience, Projects, Latest talks, Education, contact "Let's talk.") and the three approach layer titles.
 - **Title** (600, 1.5rem, tight, -0.02em): Company and project names in rows. **Title-sm** (600, 1.25rem, -0.015em) is for talk and education names.
 - **Lead** (400, 1.2rem): The one-line page description under a display H1, max 48ch, in soft graphite.
 - **Body** (400, 1.0625rem, 1.55): Running text. Measure is capped at 38ch to 68ch depending on context (52ch in rows, 68ch for detail lists).
@@ -171,9 +171,9 @@ The palette is graphite on warm-neutral paper with one hot vermilion. Every colo
 
 Every horizontal band is one `page-x` container: centred, max width 88rem, with side padding of 20px, then 40px from 640px and 64px from 1024px. Nothing breaks out of it.
 
-The page rhythm is vertical and generous. Sections open 96px apart (128px from 640px). The section title sits 48px above its list. The footer is set off by 128px to 160px and opens on its own hairline with 64px above the content. The home hero fills the viewport (100svh minus the nav) and pins identity bottom-left and the stage index bottom-right. Below 40rem it collapses to its natural height.
+The page rhythm is vertical and generous. Sections open 96px apart (128px from 640px). The section title sits 48px above its list. The footer is set off by 128px to 160px and opens on its own hairline with 64px above the content. The home hero fills the viewport (100svh minus the nav) and pins identity bottom-left and the stage index bottom-right from 1024px; below that the stage index stacks under the identity. Below 40rem it collapses to its natural height.
 
-Fact rows use one grid: stacked on mobile, and from 768px a `3fr / 9fr` split with a 48px column gap. Meta (dates, status) goes on the left and content on the right. The approach section breaks the row grammar on purpose: from 768px it is three equal columns (Craft, + Product, + AI) divided by hairlines, each holding only a large title and a one-line subtitle; on mobile the columns stack with a rule between them. Inside a row, the title block and its links sit on the same baseline and wrap with `space-between`.
+Fact rows use one grid: stacked on mobile, and from 768px a `3fr / 9fr` split with a 48px column gap. Meta (dates, status) goes on the left and content on the right. The approach section breaks the row grammar on purpose: from 768px it is three equal columns (Craft, + Product, + AI) divided by hairlines, each holding only a headline-size title and a one-line subtitle; on mobile the columns stack with a rule between them. Inside a row, the title block and its links sit on the same baseline and wrap with `space-between`.
 
 Breakpoints are Tailwind defaults (640, 768, 1024px) plus a 40rem max-width query for component-level mobile changes.
 
@@ -207,7 +207,7 @@ Edges are square by default, because rows and sections have no corners to round.
 - **Experience variant:** Consecutive roles at one employer merge into a single row ("Role → Role"). The current employer gets a 0.5rem vermilion now-dot after the name. Details fold into a native `<details>` whose marker is a drawn plus that turns into a minus (1.5px bars, rotating 90deg).
 
 ### Stage Index (signature)
-- **Structure:** Three stage links, each at least 6.5rem wide, with a 2px top bar, and a name (1.35rem, 700), with no dates: the stages are layers of mindset that accumulate, not eras. They double as anchor navigation into the approach section, where every stage after the first is prefixed with an unlit "+".
+- **Structure:** Three stage links, each at least 6.5rem wide (under 40rem they share the row equally instead, so the index never forces sideways scroll), with a 2px top bar, and a name (1.35rem, 700), with no dates: the stages are layers of mindset that accumulate, not eras. They double as anchor navigation into the approach section, where every stage after the first is prefixed with an unlit "+".
 - **States:** Unlit means unlit text over a hairline bar. Lit means ink text over an ink bar. The final stage, once lit, turns its name and bar vermilion. Lighting tracks the hero clause sequence (0.9s transitions), and hovering underlines the name at 2px.
 
 ### Email Link
@@ -216,6 +216,9 @@ Edges are square by default, because rows and sections have no corners to round.
 
 ### Monogram / Portrait
 - A 5.5rem round slot. When no photo exists it shows the initials at 1.6rem/700 inside a hairline ring. It must never show a stock or generated face.
+
+### Share Card
+- `public/og.png` (1200×630) is the hero line on paper with the name and role, rendered from `scripts/og/card.html` by `node scripts/og/render.mjs` with the self-hosted Bricolage file. Re-render it whenever the hero copy changes.
 
 ### Easter Eggs
 - The 👽 appears in only two places: the brand hover and the 404 page, where it floats 0.6rem up with a -4deg tilt on a 3.2s ease-in-out loop that stops under reduced motion. Keep it rare.

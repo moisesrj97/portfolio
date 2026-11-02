@@ -7,7 +7,9 @@ export const copy = {
 		"amplified by AI.",
 	],
 	heroMark: "software",
+	role: "Senior Software Engineer",
 	identity: "Senior Software Engineer at Genially.",
+	speaking: "talks on architecture, TDD, messaging and AI.",
 	offKeyboard:
 		"Off the keyboard: animals, sport and one more game than I should.",
 	portraitAlt: "Portrait of Moisés Rodríguez",
@@ -22,12 +24,14 @@ export const copy = {
 		"Scanning your codebase…",
 	],
 	nav: {
-		home: "Home",
+		contact: "Contact",
 		path: "Approach",
 		projects: "Projects",
 		talks: "Talks",
 		writing: "Writing",
 	},
+	ogImageAlt:
+		"Moisés Rodríguez, Senior Software Engineer. Well-crafted, product-minded software, amplified by AI.",
 	pathTitle: "How I think about software",
 	experienceTitle: "Experience",
 	educationTitle: "Education",

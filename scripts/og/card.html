@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Bricolage Grotesque Variable";
+    src: url("../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2-variations");
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+  }
+  html, body { margin: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    box-sizing: border-box;
+    padding: 64px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #f7f7f4;
+    color: #121212;
+    font-family: "Bricolage Grotesque Variable", sans-serif;
+    font-optical-sizing: auto;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; }
+  .dot { width: 16px; height: 16px; border-radius: 999px; background: #e84016; }
+  h1 {
+    margin: 0;
+    font-size: 104px;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+  h1 span { display: block; }
+  .mark {
+    display: inline;
+    text-decoration: underline;
+    text-decoration-color: #e84016;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: auto;
+  }
+  .meta { display: flex; justify-content: space-between; font-size: 28px; color: #4a4a46; }
+</style>
+</head>
+<body>
+  <div class="brand"><span class="dot"></span>Moisés Rodríguez</div>
+  <h1><span>Well-crafted,</span><span>product-minded <span class="mark">software</span>,</span><span>amplified by AI.</span></h1>
+  <div class="meta"><span>Senior Software Engineer at Genially</span><span>moisesrj.dev</span></div>
+</body>
+</html>

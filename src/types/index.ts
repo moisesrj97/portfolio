@@ -1,5 +1,5 @@
 export interface IMetaHead {
-	title: string;
+	title?: string;
 	description: string;
 	ogImageUrl: string;
 }
