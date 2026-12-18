@@ -87,4 +87,10 @@ export const talks: ITalk[] = [
 		slides:
 			"https://docs.google.com/presentation/d/1BhQx9dS1epBiKBE9nD6835dxFiMwgvbxzIeAe2gs-fU/edit?usp=sharing",
 	},
+	{
+		title: "My AI engineering workflow - A learning story",
+		date: new Date("2026-12-11"),
+		place: "60 minutes tech - Genially",
+		slides: "https://slides.moisesrj.dev/ai-engineering-workflow/",
+	},
 ];
